@@ -160,14 +160,103 @@ h1{text-align:center;font:bold clamp(26px,7vw,35px)/1.08 Georgia,serif;letter-sp
 }
 @media(prefers-reduced-motion:reduce){.choice:hover,.choice:active{transform:none}}
 
+#openMail{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 auto;padding:0 16px;color:var(--wine);font-weight:600}
+#openMail svg{width:19px;height:19px}
+#mail{margin:auto;border:1px solid #b6624d;border-radius:20px;background:linear-gradient(145deg,#fffaf0,#fff0df 70%,#ffe5d7);color:#442737;width:min(94vw,465px);padding:16px 20px;max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 70px #3b172f77;font-size:16px;line-height:1.4}
+#mail::backdrop{background:#220b20ad;backdrop-filter:blur(5px)}
+#mail header,.mailbar{display:flex;justify-content:space-between;align-items:center;gap:7px}
+#mail header{border-bottom:1px solid #c88f7355;margin-bottom:10px;padding-bottom:8px}
+#mail h2{font:bold 29px Georgia;margin:0;color:#802441}
+#mail h3{font: bold 21px Georgia;margin:12px 0}
+#mail button,#mail summary{color:#832342;background:#fffaf2;border-radius:12px;border:1px solid #b67664;min-height:44px;padding:9px 12px;font-size:15px;font-weight:600;line-height:1.25}
+#mail button:disabled{opacity:.62;cursor:wait}
+#mail #mailClose{min-width:44px;font-size:24px;line-height:1;padding:0}
+#mail .flatMail,#mail summary{background:none;border:0;padding:12px 0;cursor:pointer}
+#mail .flatMail{display:block;margin:auto}
+#mail p{margin:10px 0}
+#mail .mainMail{background:#852345;border-color:#852345;width:100%;color:#fff9ee;margin:8px 0}
+#mail textarea,#mail input[type=password]{display:block;border:1px solid #a5695a;border-radius:11px;width:100%;font:inherit;padding:10px 12px;background:#fffdfa;color:#402431;resize:vertical;margin:6px 0}
+#mail textarea[readonly]{font:16px/1.3 monospace;word-break:break-all}
+#mail .tick{display:flex;align-items:center;gap:9px;cursor:pointer;margin:9px 0;min-height:44px;font-size:14px}
+#mail .tick input{accent-color:#88264b;flex:0 0 21px;width:21px;height:21px;margin:0}
+#mail footer{font-size:14px;color:#794536;border-top:1px solid #c88f7355;padding-top:10px}
+#mailStatus,#newNote{color:#842447;font-size:15px;overflow-wrap:anywhere}
+#mailStatus:empty,#newNote:empty{display:none}
+#mail #letters{height:clamp(145px,31dvh,310px);overflow:auto;overscroll-behavior:contain;background:#f0d7c355;border-radius:12px;margin:9px 0;padding:10px}
+#mail #letters:empty:before{content:"Здесь появятся ваши сообщения.";color:#804639}
+#mail #letters p{background:white;width:fit-content;max-width:91%;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px;border-radius:14px 14px 14px 3px}
+#mail #letters p.mine{margin-left:auto;border-radius:14px 14px 3px 14px;background:#832445;color:#fff9ee}
+#mail time{display:block;font-size:12px;margin-top:5px}
+#mail #newNote{margin:3px 0;font-weight:bold}
+#mail :focus-visible{outline:3px solid #24606c;outline-offset:1px}
+#mail #endDetail{margin-top:5px}
+@media(max-width:355px){#mail{padding:11px 12px}#mail button{font-size:14px;padding:8px 10px}}
+
+#mail header{position:sticky;top:-16px;z-index:2;background:#fff8eb;box-shadow:0 -16px #fff8eb;padding-top:4px}
+#mailStatus:not(:empty){position:sticky;bottom:0;z-index:2;background:#fff9df;border:1px solid #bc8268;border-radius:12px;padding:10px}
+@media(max-width:355px){#mail header{top:-11px}}
+@media(max-height:610px){#mail h2{font-size:23px}#mail #letters{height:134px}#mail header{padding-bottom:4px;margin-bottom:4px}#mail .tick{margin:4px 0}#mail #mailBody{height:48px;margin:4px 0}#mail #sendMail{margin:3px 0}}
+
 </style></head>
 <body data-tone="night"><main>
 <div class="frame"><div class="picture" id="picture"><canvas id="screen" width="960" height="576" role="img" aria-label="Зимний город с верхнего этажа"></canvas><button type="button" class="look" id="lookPlate" aria-label="Рассмотреть тарелку на подоконнике" hidden></button><button type="button" class="look" id="lookMap" aria-label="Развернуть карту на подоконнике" hidden></button><button type="button" class="look" id="lookBracelet" aria-label="Рассмотреть браслет на подоконнике" hidden></button>
 <button type="button" class="snowflake" id="flake" aria-label="Поймать снежинку" hidden><svg viewBox="0 0 33 33" role="img" aria-hidden="true"><g fill="none" stroke="#fff9dc" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"><path d="M16.5 3V30M3 16.5H30M7 7L26 26M26 7L7 26"/><path d="M12 5L16.5 10 21 5M12 28L16.5 23 21 28M5 12L10 16.5 5 21M28 12L23 16.5 28 21"/></g><g fill="none" stroke="#548ba8" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M16.5 3V30M3 16.5H30M7 7L26 26M26 7L7 26"/><path d="M12 5L16.5 10 21 5M12 28L16.5 23 21 28M5 12L10 16.5 5 21M28 12L23 16.5 28 21"/></g><path fill="#fffdf3" d="M14 14h5v5h-5z"/></svg></button></div></div>
 <section class="story" id="story" aria-live="polite"><p class="kicker" id="kicker"></p><h1 id="title" tabindex="-1"></h1><p class="narration" id="narration"></p><div class="letter" id="letter" tabindex="-1" hidden></div><p id="heartNote" role="status"></p><div id="controls"></div><div id="startActions" hidden><button type="button" class="choice message-trigger" id="startMessage" aria-controls="letter" aria-expanded="false">Моё послание</button><button type="button" class="choice feedback-trigger" id="startFeedback">Обязательные предложения и отзыв</button></div></section>
-<div class="bottom"><button type="button" class="bare" id="sceneFeedback" hidden>К отзыву</button><button type="button" class="bare" id="restart" hidden>Вернуться к началу</button></div>
+<div class="bottom"><button type="button" class="bare" id="sceneFeedback" hidden>К отзыву</button><button type="button" class="bare" id="restart" hidden>Вернуться к началу</button><button type="button" class="bare" id="openMail"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"><path d="M5 18C-1 13 2 3 12 3s13 12 4 15c-2 1-5 1-7 0l-5 3Z"/><path d="M12 14C3 8 11 6 12 9c1-3 9-1 0 5Z"/></svg>Чат на двоих</button></div>
 <noscript><p>Чтобы открыть историю, откройте страницу в браузере с включённым JavaScript.</p></noscript>
 </main>
+<dialog id="mail" aria-labelledby="mailTitle">
+ <header><h2 id="mailTitle">На двоих</h2><button type="button" id="mailClose" aria-label="Закрыть чат и выйти">×</button></header>
+ <div id="entry">
+  <p>Личный разговор по приглашению. Играть можно и без него.</p>
+  <label for="pass">Твой код или приглашение</label>
+  <input id="pass" type="password" enterkeyhint="done" spellcheck="false" autocomplete="off" maxlength="128" placeholder="Вставь код сюда">
+  <label class="tick"><input type="checkbox" id="yesMail">Хочу общаться и разрешаю хранить сообщения в зашифрованном виде.</label>
+  <button type="button" class="mainMail" id="enterMail">Продолжить</button>
+  <details><summary>Как это работает</summary>
+   <p>Первый участник создаёт приглашение. Второй сам решает, вступать ли. Не используй чат, чтобы обойти блокировку. В игре нет контактов, поиска или рассылки.</p>
+   <p>Код даёт доступ к переписке. Не пересылай свой личный код. Проверь, кому передаёшь приглашение. Имя собеседника игра не проверяет.</p>
+   <p>Шифрование происходит на устройстве. Сервер хранит шифротекст, время, номер стороны и проверочные значения кодов. Не отправляй чувствительные данные. Можно сохранить копию или прекратить общение и удалить переписку для обоих.</p>
+  </details>
+ </div>
+ <section id="saveMail" hidden>
+  <h3 id="joinTitle"></h3>
+  <p>Сохрани новый личный код в надёжном месте. После выхода он понадобится для входа. Восстановить его нельзя.</p>
+  <textarea id="myCode" readonly autocomplete="off" aria-label="Новый личный код" rows="4"></textarea>
+  <button id="copyMine" type="button">Скопировать личный код</button>
+  <label class="tick"><input type="checkbox" id="savedMail">Мой код сохранён</label>
+  <button type="button" class="mainMail" id="activate"></button>
+  <button type="button" class="flatMail" id="cancelMail">Отказаться</button>
+ </section>
+ <section id="boxMail" hidden>
+  <div class="mailbar"><span id="who"></span><button type="button" id="syncMail">Обновить</button></div>
+  <div id="waiting">
+   <p id="pairStatus"></p>
+   <p>Только по взаимному желанию. Передай приглашение лично, если тебя об этом попросили. Игра ничего не отправляет за тебя.</p>
+   <div id="inviteBox" hidden>
+    <textarea id="inviteText" aria-label="Одноразовое приглашение" readonly rows="4"></textarea>
+    <button type="button" id="copyInvite">Скопировать приглашение</button>
+   </div>
+   <button type="button" id="issue" class="mainMail">Создать приглашение</button>
+   <button type="button" id="revoke" hidden>Отозвать приглашение</button>
+  </div>
+  <div id="paired" hidden>
+   <div id="letters" tabindex="0" aria-label="Переписка"></div>
+   <div id="newNote" role="status"></div>
+   <label for="mailBody">Сообщение</label>
+   <textarea id="mailBody" rows="2" maxlength="800" autocomplete="off" placeholder="Напиши что-нибудь…" spellcheck="false"></textarea>
+   <button type="button" class="mainMail" id="sendMail">Отправить</button>
+   <label class="tick"><input id="bell" type="checkbox">Показывать «Новое сообщение» в открытом чате</label>
+  </div>
+  <div class="mailbar"><button type="button" id="exportMail">Скачать переписку</button><button type="button" id="signout">Выйти</button></div>
+  <details id="endDetail"><summary>Прекратить общение</summary><p>Оба потеряют доступ. Сообщения будут удалены из активной базы. Скачанные копии останутся у участников. Отменить это нельзя.</p>
+   <button id="stopMail" type="button">Удалить переписку и закрыть чат для обоих</button>
+  </details>
+ </section>
+ <p id="mailStatus" role="status"></p>
+ <footer>Чат закроется 31 января 2027 года в 23:59 мск. Сохрани переписку заранее. Закрытие окна завершает вход.</footer>
+</dialog>
+
 <dialog id="feedbackDialog" aria-labelledby="feedbackTitle">
  <div class="feedback-head"><h2 id="feedbackTitle">Обязательные предложения и отзыв</h2><button type="button" class="feedback-close" id="feedbackClose" aria-label="Закрыть форму">×</button></div>
  <form id="feedbackForm" novalidate>
@@ -593,7 +682,7 @@ function checkHearts(){
  if(!finished&&bouquet.every(h=>h.popped!==null)){
   finished=true;const rev=revision;$('controls').firstChild.disabled=true;
   const finish=()=>{if(scene==='hearts'&&rev===revision)gotoScene('danceEnd')};
-  setTimeout(()=>{if($('feedbackDialog').open)$('feedbackDialog').addEventListener('close',finish,{once:true});else finish()},reduce?250:780);
+  setTimeout(()=>{const modal=document.querySelector('dialog[open]');if(modal)modal.addEventListener('close',finish,{once:true});else finish()},reduce?250:780);
  }
  if(reduce)drawArt(performance.now());
 }
@@ -694,7 +783,7 @@ let revision=0,lastPaint=-Infinity;
 function updateFlake(now){if(!S[scene].flake)return;let x=52,y=36;if(!reduce){const elapsed=flakeFrozen?flakeAt:Math.max(0,now-flakeStart-flakePause),enter=Math.min(1,elapsed/1500),phase=Math.max(0,elapsed-1500)/1800;x=26+enter*(25+Math.sin(phase)*22);y=28+enter*(13+Math.sin(phase*.82+.6)*14)}$('flake').style.left=x+'%';$('flake').style.top=y+'%'}
 function stopFlake(){if(!S[scene].flake||flakeFrozen)return;flakeAt=Math.max(0,performance.now()-flakeStart-flakePause);flakeFrozen=true}
 function resumeFlake(){if(!flakeFrozen)return;flakePause=Math.max(0,performance.now()-flakeStart-flakeAt);flakeFrozen=false}
-function paint(now){if(!reduce&&!document.hidden&&!$('feedbackDialog').open&&now-lastPaint>=31){drawArt(now);updateFlake(now);lastPaint=now}if(!reduce)raf=requestAnimationFrame(paint)}
+function paint(now){if(!reduce&&!document.hidden&&!$('feedbackDialog').open&&!$('mail').open&&now-lastPaint>=31){drawArt(now);updateFlake(now);lastPaint=now}if(!reduce)raf=requestAnimationFrame(paint)}
 function gotoScene(next,patch={}){
  if(!S[next])throw Error('Unknown scene '+next);
  state={...state,...patch};scene=next;entered=performance.now();revealed=false;flakeStart=entered;flakeAt=flakePause=0;flakeFrozen=false;render(true);
@@ -883,4 +972,212 @@ motion.addEventListener?.('change',e=>{
  if(!reduce)raf=requestAnimationFrame(paint)
 });
 Promise.all([bg.decode(),atlas.decode()]).then(()=>{entered=performance.now();render(false);if(!reduce)raf=requestAnimationFrame(paint)});
+</script>
+<script>
+// Private mailbox. No network or device storage before voluntary entry.
+(()=>{
+const by=id=>document.getElementById(id), dialog=by('mail'), list=by('letters');
+const origin='https://dvernoiproeb.github.io',endpoint='https://winter-two-mailbox.sedatecrust512.chatgpt.site/api/chat';
+const cutoff=Date.parse('2027-01-31T20:59:59Z');
+const te=new TextEncoder(), td=new TextDecoder();
+const encode=u=>btoa(String.fromCharCode(...u)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+const decode=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+const fresh=(n=32)=>encode(crypto.getRandomValues(new Uint8Array(n)));
+const proof=async code=>encode(new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('winter-1:'+code))));
+const aes=(nonce,author)=>({name:'AES-GCM',iv:decode(nonce),additionalData:te.encode('winter-letter-1:'+author)});
+const note=v=>by('mailStatus').textContent=v;
+const show=(id,on)=>by(id).hidden=!on;
+const friendly=code=>({403:'Код не подходит, уже использован или доступ закрыт.',409:'Здесь уже 1 500 сообщений. Можно скачать переписку.',410:'Срок работы чата закончился.',429:'Слишком часто. Попробуй чуть позже.'}[code]||'Связь прервалась. Проверь подключение и попробуй ещё раз.');
+let generation=0,current=null,setup=null,readTask=null,timer,operation=false,retry=null,requests=new Set();
+function clear(){
+ generation++;clearTimeout(timer);for(const req of requests)req.abort();requests.clear();
+ current=setup=readTask=retry=null;operation=false;list.replaceChildren();
+ for(const name of ['pass','myCode','inviteText','mailBody'])by(name).value='';
+ for(const name of ['bell','yesMail','savedMail'])by(name).checked=false;
+ for(const d of dialog.querySelectorAll('details'))d.open=false;
+ for(const b of dialog.querySelectorAll('button'))b.disabled=false;
+ for(const name of ['newNote','who','pairStatus'])by(name).textContent='';
+ show('entry',true);for(const name of ['saveMail','boxMail','inviteBox','paired','waiting'])show(name,false);
+ note('');
+}
+function alive(gen){return gen===generation&&dialog.open}
+function expired(){
+ if(Date.now()<cutoff)return false;
+ clear();show('entry',false);note(friendly(410));return true
+}
+function leave(){clear();dialog.close()}
+by('openMail').onclick=()=>{
+ if(expired()){by('openMail').hidden=true;return}
+ clear();dialog.showModal();dialog.scrollTop=0;
+ if(location.origin!==origin||!globalThis.crypto?.subtle){show('entry',false);note('Чат доступен в игре на GitHub Pages по HTTPS.')}
+};
+by('mailClose').onclick=leave;by('signout').onclick=leave;by('cancelMail').onclick=leave;
+dialog.oncancel=e=>{e.preventDefault();leave()};
+window.addEventListener('pagehide',()=>{if(dialog.open)leave()});
+if(Date.now()>=cutoff)by('openMail').hidden=true;
+async function request(data,gen){
+ if(!alive(gen)||expired())throw Error();
+ const controller=new AbortController();requests.add(controller);
+ const timeout=setTimeout(()=>controller.abort(),16000);
+ try{
+  const r=await fetch(endpoint,{method:'POST',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal});
+  if(!r.ok)throw Object.assign(Error(),{status:r.status});
+  const result=await r.json();if(!alive(gen))throw Error();return result
+ }finally{clearTimeout(timeout);requests.delete(controller)}
+}
+function action(id,fn){
+ const el=by(id);
+ el.onclick=async()=>{
+  if(operation||expired())return;
+  const gen=generation;operation=true;el.disabled=true;note('');
+  try{await fn(gen)}
+  catch(e){if(alive(gen))note(friendly(e.status))}
+  finally{if(alive(gen)){el.disabled=false;operation=false}}
+ }
+}
+async function copy(id){
+ const el=by(id);el.focus();el.select();
+ try{await navigator.clipboard.writeText(el.value);note('Скопировано. Береги этот код.')}
+ catch{note('Текст выделен. Выбери «Скопировать».')}
+}
+by('copyMine').onclick=()=>copy('myCode');by('copyInvite').onclick=()=>copy('inviteText');
+action('enterMail',async gen=>{
+ if(!by('yesMail').checked){note('Подтверди участие, если хочешь войти.');return}
+ const code=by('pass').value.trim();
+ if(!/^(W0\.[\w-]{43}|[WI]1\.[\w-]{43}\.[\w-]{43})$/.test(code)){note('Вставь код целиком, без пробелов.');return}
+ if(code.startsWith('W1.'))return login(code,gen);
+ const first=code.startsWith('W0.');
+ const personal='W1.'+fresh()+'.'+(first?fresh():code.split('.')[2]);
+ setup={first,code,personal};
+ by('pass').value='';by('myCode').value=personal;
+ by('joinTitle').textContent=first?'Создать личный чат':'Приглашение на двоих';
+ by('activate').textContent=first?'Создать чат':'Принять приглашение и вступить';
+ show('entry',false);show('saveMail',true);dialog.scrollTop=0;by('myCode').focus();
+});
+action('activate',async gen=>{
+ if(!setup||!by('savedMail').checked){note('Сначала сохрани свой личный код.');return}
+ const {first,code,personal}=setup;
+ const auth=await proof(code), next=await proof(personal);
+ try{await request({op:first?'start':'join',auth,next},gen)}
+ catch(e){
+  if(!alive(gen))return;
+  // An interrupted response is recoverable only with the exact saved personal code.
+  try{await request({op:'read',auth:next,since:0},gen)}catch{throw e}
+ }
+ await login(personal,gen);
+});
+async function login(code,gen){
+ const keyPart=code.split('.')[2];
+ const key=await crypto.subtle.importKey('raw',decode(keyPart),'AES-GCM',false,['encrypt','decrypt']);
+ const auth=await proof(code);
+ const data=await request({auth,op:'read',since:0},gen);
+ if(!alive(gen))return;
+ current={key,keyPart,auth,me:data.me,paired:data.paired,since:0,rows:[]};
+ setup=null;by('pass').value=by('myCode').value='';
+ show('entry',false);show('saveMail',false);show('boxMail',true);dialog.scrollTop=0;
+ by('who').textContent=data.me===1?'Мой чат':'Мы вдвоём';
+ await sync(data);
+}
+function schedule(){
+ clearTimeout(timer);
+ if(!current||document.hidden||!dialog.open)return;
+ timer=setTimeout(()=>sync(),current.paired?6500:12000);
+}
+document.addEventListener('visibilitychange',()=>{
+ clearTimeout(timer);if(!document.hidden&&current&&dialog.open)sync()
+});
+async function receive(m,data,gen,initial){
+ const before=list.scrollHeight-list.scrollTop-list.clientHeight<52;
+ m.paired=data.paired;show('paired',m.paired);show('waiting',!m.paired);show('exportMail',m.paired);
+ if(m.paired){
+  by('inviteText').value='';show('inviteBox',false)
+ }else{
+  const issued=data.valid>Date.now();
+  by('pairStatus').textContent=issued?'Приглашение доступно до '+new Date(data.valid).toLocaleString('ru-RU')+'. Ждём ответа.':'Здесь пока только ты. Приглашение действует до 48 часов.';
+  by('issue').textContent=issued?'Заменить приглашение':'Создать приглашение';
+  show('revoke',issued);if(!issued){show('inviteBox',false);by('inviteText').value=''}
+ }
+ for(const row of data.letters){
+  if(row.id<=m.since)continue;
+  let value;
+  try{value=td.decode(await crypto.subtle.decrypt(aes(row.nonce,row.author),m.key,decode(row.body)))}
+  catch{value='Не удалось прочитать сообщение.'}
+  if(!alive(gen)||current!==m)return;
+  const mine=row.author===m.me,el=document.createElement('p'),time=document.createElement('time');
+  el.dir='auto';el.classList.toggle('mine',mine);el.textContent=value;
+  time.dateTime=new Date(row.stamp).toISOString();time.textContent=(mine?'Я':'Собеседник')+' · '+new Date(row.stamp).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  el.append(time);list.append(el);m.since=row.id;m.rows.push([time.textContent,value]);
+  if(!mine&&!initial&&by('bell').checked)by('newNote').textContent='Новое сообщение';
+ }
+ if(initial||before)list.scrollTop=list.scrollHeight
+}
+function sync(first){
+ if(readTask)return readTask;
+ const m=current,gen=generation;
+ if(!m||!alive(gen))return Promise.resolve(false);
+ clearTimeout(timer);
+ readTask=(async()=>{
+  let data=first;
+  do{
+   if(!data)data=await request({auth:m.auth,op:'read',since:m.since},gen);
+   if(!alive(gen))return false;
+   await receive(m,data,gen,!!first);
+   if(!data.more)break;data=null
+  }while(alive(gen));
+  if(alive(gen)&&by('mailStatus').textContent===friendly(0))note('');
+  return true
+ })().catch(e=>{
+  if(alive(gen)){
+   if(e.status===403||e.status===410){clear();note(friendly(e.status))}
+   else note(friendly(e.status))
+  }
+  return false
+ }).finally(()=>{if(alive(gen)){readTask=null;schedule()}});
+ return readTask
+}
+by('syncMail').onclick=()=>sync();
+by('bell').onchange=()=>by('newNote').textContent='';
+by('newNote').onclick=()=>{list.scrollTop=list.scrollHeight;by('newNote').textContent=''};
+action('issue',async gen=>{
+ if(!current||current.me!==1||current.paired)return;
+ const invite='I1.'+fresh()+'.'+current.keyPart,auth=current.auth;
+ await request({op:'issue',auth,next:await proof(invite)},gen);
+ if(!alive(gen))return;
+ by('inviteText').value=invite;show('inviteBox',true);await sync()
+});
+action('revoke',async gen=>{
+ await request({op:'revoke',auth:current.auth},gen);
+ if(!alive(gen))return;
+ by('inviteText').value='';show('inviteBox',false);note('Приглашение отозвано.');await sync()
+});
+action('sendMail',async gen=>{
+ const m=current,field=by('mailBody'),plain=field.value.trim();
+ if(!m?.paired||!plain||plain.length>800){note('Напиши сообщение до 800 знаков.');return}
+ if(retry?.plain!==plain){
+  const nonce=fresh(12),cipher=await crypto.subtle.encrypt(aes(nonce,m.me),m.key,te.encode(plain));
+  if(!alive(gen))return;
+  retry={plain,nonce,body:encode(new Uint8Array(cipher))}
+ }
+ const {nonce,body}=retry;
+ await request({op:'send',auth:m.auth,nonce,body},gen);
+ if(!alive(gen))return;
+ if(field.value.trim()===plain)field.value='';retry=null;by('newNote').textContent='';
+ if(readTask)await readTask;
+ if(alive(gen)){await sync();list.scrollTop=list.scrollHeight}
+});
+action('exportMail',async gen=>{
+ if(!await sync()||!alive(gen))return;
+ if(!current.rows.length){note('Сообщений пока нет.');return}
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([current.rows.map(row=>row.join('\n')).join('\n\n')],{type:'text/plain;charset=utf-8'}));
+ link.download='Переписка.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);note('Скачанная копия не зашифрована. Храни её приватно.')
+});
+action('stopMail',async gen=>{
+ const m=current;clearTimeout(timer);if(readTask)await readTask;
+ if(!alive(gen))return;
+ await request({op:'stop',auth:m.auth},gen);
+ if(!alive(gen))return;
+ clear();note('Чат закрыт для обоих. Сообщения удалены.')
+});
+})();
 </script></body></html>
