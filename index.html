@@ -12,6 +12,11 @@ body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(elli
 button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
 button:focus-visible{outline:2px solid #995a73;outline-offset:3px}
 main{width:min(100%,660px);margin:auto;padding:max(20px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom))}
+.picture{position:relative;overflow:hidden}
+.snowflake-target{position:absolute;z-index:2;left:45%;top:32%;transform:translate(-50%,-50%);width:clamp(58px,16vw,84px);height:clamp(58px,16vw,84px);display:grid;place-items:center;padding:0;border:1px solid #fff9e6;background:radial-gradient(circle,#fffdf0e8 0%,#d4f3f6ad 44%,#e0f6f655 68%,#ffffff00 76%);border-radius:50%;box-shadow:0 0 16px 3px #f4fbf6b0;touch-action:manipulation;cursor:pointer;outline-offset:3px}
+.snowflake-target svg{display:block;width:60%;height:60%;filter:drop-shadow(0 1px 1px #fff) drop-shadow(0 0 4px #fdfcf2);pointer-events:none;shape-rendering:crispEdges}
+.snowflake-target:hover,.snowflake-target:focus-visible{background:radial-gradient(circle,#fffef0 0%,#d7f4f4aa 48%,#ffffff00 77%);border-color:#b9dbe2}
+.snowflake-target:active{box-shadow:0 0 24px 7px #fdf7d4}
 .frame{padding:7px;border:1px solid #e4cbb9;background:#fff9ed;box-shadow:0 0 0 3px #ffffff90,0 13px 28px #bc8e7133;border-radius:4px;position:relative}
 canvas{display:block;width:100%;height:auto;aspect-ratio:5/3;image-rendering:pixelated;background:#d9ebe7}
 .story{margin-top:16px;padding:17px 19px 19px;border:1px solid var(--line);background:linear-gradient(145deg,#fffdfa,#fff7ed);border-radius:8px;box-shadow:0 5px 16px #b58b6a12}
@@ -44,7 +49,7 @@ h2{font-size:22px;line-height:1.25;font-weight:650;margin:0 0 10px;letter-spacin
 </head>
 <body>
 <main>
-<div class="frame"><canvas id="screen" width="160" height="96" role="img" aria-label="Зимняя улица и свет в старом зале"></canvas></div>
+<div class="frame"><div class="picture"><canvas id="screen" width="160" height="96" role="img" aria-label="Девушка на лестничной площадке"></canvas><button type="button" class="snowflake-target" id="snowflake" aria-label="Поймать снежинку" hidden><svg viewBox="0 0 33 33" role="img" aria-hidden="true"><g fill="none" stroke="#fff9dc" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"><path d="M16.5 3V30M3 16.5H30M7 7L26 26M26 7L7 26"/><path d="M12 5L16.5 10 21 5M12 28L16.5 23 21 28M5 12L10 16.5 5 21M28 12L23 16.5 28 21"/></g><g fill="none" stroke="#5d9bb4" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M16.5 3V30M3 16.5H30M7 7L26 26M26 7L7 26"/><path d="M12 5L16.5 10 21 5M12 28L16.5 23 21 28M5 12L10 16.5 5 21M28 12L23 16.5 28 21"/></g><path fill="#fffdf3" d="M14 14h5v5h-5z"/></svg></button></div></div>
 
 <section class="story" aria-live="polite">
 <p class="kicker" id="kicker"></p>
@@ -69,23 +74,21 @@ const scenes=[
  ['Открыть карту','На карте отмечены знакомые места. Пройденное не становится менее настоящим, когда остаётся позади.'],
  ['Посмотреть на место рядом','Рядом есть место для двоих. Сегодня там тихо.'],
  ['Просто постоять рядом','Не всё прошлое нужно пересматривать, чтобы помнить о нём.']]},
- {k:'23:51',title:'Дальше карты пусто',text:'На карте от последней точки тянется пунктир. Там, где дорога должна была продолжиться, осталось пустое место.',alt:'Карта с пройденной дорогой и незавершённым пунктирным маршрутом',choices:[
- ['Проследить пунктир','Пунктир уходит вдаль и обрывается. Не всякая дорога, которую представляешь, становится настоящей.'],
- ['Посмотреть на пройденное','Дорога до этой точки была настоящей. Дальше у неё может быть другой маршрут.'],
- ['Отвести взгляд','Снаружи падает снег. Неизвестное остаётся неизвестным.']]},
- {k:'23:55',title:'Что взять с собой?',text:'На подоконнике лежат глиняная тарелка с узором оренбургского платка и кожаный браслет. Можно взять что-то одно или оставить всё на месте.',alt:'На подоконнике глиняная тарелка с белым ажурным узором оренбургского платка и кожаный браслет',choices:[
+ {k:'23:51',title:'Дальше карты пусто',text:'От последней точки на карте тянется пунктир. В самом конце странный маленький рисунок: снежинка. Кажется, она указывает на окно.',alt:'Карта с пройденной дорогой, пунктирным маршрутом и снежинкой в его конце',choices:[
+ ['Проследить пунктир','Пунктир приводит к маленькой снежинке. Дорога на бумаге заканчивается, но за окном кружится снег.'],
+ ['Посмотреть на пройденное','Дорога до этой точки была настоящей. В самом конце карты виднеется маленькая снежинка.'],
+ ['Отвести взгляд','Снаружи падает снег. Рисунок на карте вдруг кажется знакомым.']]},
+ {k:'23:55',title:'Что взять с собой?',text:'Девушка возвращается к окну. Рядом с картой на подоконнике лежат глиняная тарелка с узором оренбургского платка и кожаный браслет. Можно взять что-то одно или оставить всё на месте.',alt:'На подоконнике глиняная тарелка с белым ажурным узором оренбургского платка и кожаный браслет',choices:[
  ['Взять глиняную тарелку','Ажурный узор на глине напоминает о времени, которое было.','plate'],
  ['Взять кожаный браслет','Девушка берёт браслет. Маленькая вещь, которую можно сохранить.','bracelet'],
  ['Оставить всё здесь','Иногда достаточно просто помнить. Руки остаются свободными.','none']]},
- {k:'23:59',title:'До полуночи',text:'В окнах отражаются огоньки. На подоконнике лежит закрытый конверт. До нового года осталась одна минута.',alt:'Девушка у окна на лестничной площадке, закрытый конверт и часы перед полуночью',choices:[
- ['Взглянуть на карту','На бумаге ещё видна старая дорога. Она остаётся там, даже когда настало время идти дальше.'],
- ['Сложить карту','Карта сложена. За окном всё так же падает снег.'],
- ['Побыть в тишине','За окном часы переходят на полночь. В воздухе вспыхивают огоньки.']]},
+ {k:'23:59',title:'Одна снежинка',text:'Девушка приоткрывает окно. Внутрь залетает яркая снежинка — такая же, как в конце карты. Она кружится в воздухе, словно хочет что-то показать. Коснись её.',alt:'Девушка на лестничной площадке у приоткрытого окна. В комнате летает снежинка, которую можно поймать.'},
  {k:'00:00',title:'Навсегда мистер и миссис 2019',text:'',alt:'Парень в светлой рубашке с бабочкой, тёмно-синих брюках и серых кедах со свушем Nike, девушка с чёрными волосами в розовой юбке и чёрных балетках; оба в золотых коронах'}
 ];
 const ctx=document.querySelector('#screen').getContext('2d');ctx.imageSmoothingEnabled=false;
 const ico=document.querySelector('#item-icon').getContext('2d');const $=id=>document.getElementById(id);
 let scene=0,item='none',mode='choice',revealed=false,raf=0,start=performance.now(),focusNext=false;
+let flakeEntered=0,flakeFrozen=false,flakeAt=0,flakePaused=0,lastScene=-1;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const p=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
 const line=(x,y,x2,y2,c)=>{let dx=Math.abs(x2-x),sx=x<x2?1:-1,dy=-Math.abs(y2-y),sy=y<y2?1:-1,e=dx+dy;while(true){p(x,y,1,1,c);if(x===x2&&y===y2)break;let e2=2*e;if(e2>=dy){e+=dy;x+=sx}if(e2<=dx){e+=dx;y+=sy}}};
@@ -144,7 +147,7 @@ function paper(x,y){p(x,y,22,13,'#ccb8a0');p(x+1,y+1,20,11,'#fff7df');line(x+4,y
 function sittingRoom(t,letter=false){
  // Wide window sill made the focal point; girl is standing, not sitting.
  roomBase(t);p(14,51,95,3,'#f7e5cd');p(14,54,95,2,'#bda08c');p(16,56,91,3,'#dbbda7');
- if(letter){envelope(71,40);if(item==='plate')plate(50,40);if(item==='bracelet')bracelet(48,40)}else paper(70,40);
+ if(letter){/* open sash */poly([[61,12],[82,15],[82,47],[61,51]],'#c5e0dc');line(61,12,61,51,'#a9b5b2');line(61,12,82,15,'#f6eadb');line(82,15,82,47,'#f6eadb');line(82,47,61,51,'#f6eadb');line(62,32,82,31,'#dfd8c8');p(79,31,2,2,'#9b8d84');paper(71,40);if(item==='plate')plate(50,40);if(item==='bracelet')bracelet(48,40)}else paper(70,40);
  miniGirl(87,66);if(letter){font('23:59',125,5,'#935f64',6)}
 }
 function mapScene(t){
@@ -154,7 +157,7 @@ function mapScene(t){
  for(const [x,y] of [[15,19],[38,16],[78,13],[104,39],[130,42],[111,78],[71,74],[23,77]]){p(x,y,1,8,'#acc4a5');poly([[x-4,y+4],[x,y-3],[x+4,y+4]],'#87b59a')}
  const route=[[20,65],[39,65],[39,52],[62,52],[62,37],[82,37],[82,48],[99,48]];
  for(let i=1;i<route.length;i++)line(...route[i-1],...route[i],'#bd7782');for(const [x,y] of [[20,65],[39,65],[62,52],[82,37],[99,48]]){p(x-2,y-2,5,5,'#b67e8a');p(x-1,y-1,3,3,'#ffe1c1')}
- for(let x=101;x<=134;x+=4)p(x,48-Math.floor((x-101)/5),2,1,'#c8a9a0');p(134,38,8,8,'#f3e7d0');p(133,40,1,4,'#d7b6a7');p(142,40,1,4,'#d7b6a7');p(135,37,5,1,'#d7b6a7');p(135,46,5,1,'#d7b6a7');font('?',136,38,'#b58d83',6);p(10,10,2,75,'#f8e8c9');
+ for(let x=101;x<=134;x+=4)p(x,48-Math.floor((x-101)/5),2,1,'#c8a9a0');p(131,36,14,13,'#fff7e2');line(138,37,138,47,'#7faab5');line(133,42,143,42,'#7faab5');line(134,38,142,46,'#7faab5');line(142,38,134,46,'#7faab5');p(138,42,1,1,'#f9f8dd');p(10,10,2,75,'#f8e8c9');
 }
 function keepsake(t){
  // close-up of the same top-floor window sill
@@ -209,34 +212,41 @@ function finale(t){
  boy(46,30+bob,blink);girl(83,30+(reduce?0:Math.floor((t+4)/11)%2),blink);
  sparkle(39,20,'#fff9e0',2);sparkle(123,24,'#fff9e0',2);sparkle(28,53,'#fff9e0',1);sparkle(132,59,'#fff9e0',1)
 }
-function draw(t){t=(t-start)/(reduce?1e9:100);ctx.clearRect(0,0,160,96);if(scene===0)street(t);if(scene===1)sittingRoom(t);if(scene===2)mapScene(t);if(scene===3)keepsake(t);if(scene===4)sittingRoom(t,true);if(scene===5)finale(t);if(!reduce)raf=requestAnimationFrame(draw)}
+function positionFlake(now){if(scene!==4)return;const flake=$('snowflake');let x=49,y=40;if(!reduce){const elapsed=flakeFrozen?flakeAt:Math.max(0,now-flakeEntered-flakePaused);const enter=Math.min(1,elapsed/1500);const phase=Math.max(0,elapsed-1500)/1700;x=26+enter*(25+Math.sin(phase)*22);y=28+enter*(13+Math.sin(phase*.82+.6)*14);}flake.style.left=x+'%';flake.style.top=y+'%';}
+function pauseFlake(){if(scene!==4||flakeFrozen)return;flakeAt=Math.max(0,performance.now()-flakeEntered-flakePaused);flakeFrozen=true;}
+function resumeFlake(){if(!flakeFrozen)return;flakePaused=Math.max(0,performance.now()-flakeEntered-flakeAt);flakeFrozen=false;}
+function draw(now){positionFlake(now);let t=(now-start)/(reduce?1e9:100);ctx.clearRect(0,0,160,96);if(scene===0)street(t);if(scene===1)sittingRoom(t);if(scene===2)mapScene(t);if(scene===3)keepsake(t);if(scene===4)sittingRoom(t,true);if(scene===5)finale(t);if(!reduce)raf=requestAnimationFrame(draw)}
 function drawIcon(){ico.clearRect(0,0,24,24);ico.fillStyle='#fff9ed';ico.fillRect(0,0,24,24);if(item==='plate'){ico.fillStyle='#b9816d';ico.fillRect(5,4,14,16);ico.fillRect(3,6,18,12);ico.fillStyle='#dca78f';ico.fillRect(5,6,14,12);ico.strokeStyle='#fff3d4';ico.beginPath();ico.moveTo(12,5);ico.lineTo(19,12);ico.lineTo(12,19);ico.lineTo(5,12);ico.closePath();ico.stroke();ico.fillStyle='#fff3d4';for(let i=7;i<=17;i+=3){ico.fillRect(i,7,1,1);ico.fillRect(i,16,1,1)}ico.fillRect(11,11,2,2)}else if(item==='bracelet'){ico.fillStyle='#926447';ico.fillRect(6,5,12,3);ico.fillRect(3,8,4,9);ico.fillRect(17,8,4,9);ico.fillRect(6,17,12,3);ico.fillStyle='#c38f65';ico.fillRect(7,6,10,1);ico.fillRect(7,17,10,1);ico.fillStyle='#d1b084';ico.fillRect(17,10,5,5);ico.fillStyle='#6b4838';ico.fillRect(18,11,3,3)}else{ico.strokeStyle='#d3bfae';ico.strokeRect(7.5,7.5,9,9)}}
 function button(label,index,onClick,advance=false){let b=document.createElement('button');b.type='button';b.className='choice'+(advance?' advance':'');let txt=document.createElement('span');txt.textContent=label;let arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='›';b.append(txt,arrow);b.addEventListener('click',onClick);return b}
 function render(){
  let s=scenes[scene];$('screen').setAttribute('aria-label',s.alt);
+ if(scene!==lastScene){if(scene===4){flakeEntered=performance.now();flakeFrozen=false;flakeAt=0;flakePaused=0;}lastScene=scene;}
+ $('snowflake').hidden=scene!==4;if(scene===4)positionFlake(performance.now());
  $('kicker').textContent=s.k;$('kicker').hidden=scene===5;$('title').textContent=s.title;
  $('letter').hidden=!revealed;$('letter').textContent=revealed?LETTER:'';
  $('narration').hidden=scene===5||revealed;
  if(mode==='choice')$('narration').textContent=s.text;
  $('controls').replaceChildren();
  $('skip').textContent=revealed?'Вернуться к началу':'К письму';
- $('skip').hidden=scene===5&&!revealed;
+ $('skip').hidden=scene>=4&&!revealed;
  $('inventory').hidden=item==='none'||scene===5;$('inventory-text').textContent=({plate:'Глиняная тарелка',bracelet:'Кожаный браслет',none:''}[item]);drawIcon();
- if(!revealed&&scene<5&&mode==='choice'){
+ if(!revealed&&scene<4&&mode==='choice'){
  s.choices.forEach((c,i)=>$('controls').append(button(c[0],i,()=>{if(mode!=='choice')return;if(c[2])item=c[2];mode='reaction';render();$('narration').textContent=c[1];$('controls').firstElementChild.focus({preventScroll:true})})))
- }else if(!revealed&&scene<5){
+ }else if(!revealed&&scene<4){
  $('controls').append(button('Дальше',0,()=>{scene++;mode='choice';focusNext=true;render()},true));
- }else if(!revealed){
+ }else if(!revealed&&scene===5){
  $('controls').append(button('Открыть письмо',0,()=>showLetter(),true));
  }
  let story=document.querySelector('.story');story.classList.toggle('finale',scene===5);story.classList.remove('enter');void story.offsetWidth;story.classList.add('enter');
- if(focusNext){$('title').focus({preventScroll:true});focusNext=false}
+ if(focusNext){if(scene>=4)window.scrollTo(0,0);(scene===4?$('snowflake'):$('title')).focus({preventScroll:true});focusNext=false}
  if(reduce)draw(start);
 }
-function goFinal(){scene=5;mode='choice';revealed=false;focusNext=true;render();}
+function goSnowflake(){scene=4;mode='choice';revealed=false;focusNext=true;render();}
+function goFinal(){if(scene!==4)return;scene=5;mode='choice';revealed=false;focusNext=true;render();}
 function showLetter(){if(scene!==5)return;revealed=true;render();$('letter').focus();}
 function restart(){scene=0;item='none';mode='choice';revealed=false;focusNext=true;render();window.scrollTo(0,0)}
-$('skip').addEventListener('click',()=>revealed?restart():goFinal());
+$('skip').addEventListener('click',()=>revealed?restart():goSnowflake());
+const flakeButton=$('snowflake');flakeButton.addEventListener('click',goFinal);flakeButton.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pauseFlake()});flakeButton.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')resumeFlake()});flakeButton.addEventListener('pointerdown',pauseFlake);flakeButton.addEventListener('pointerup',resumeFlake);flakeButton.addEventListener('pointercancel',resumeFlake);flakeButton.addEventListener('blur',resumeFlake);
 render();draw(start);
 </script>
 </body>
