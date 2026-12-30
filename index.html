@@ -32,7 +32,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .look:hover{background:#ffdf9322;border-radius:50%}
 @keyframes pulse{50%{transform:translateY(4px);opacity:.6}}
 .letter{font:italic clamp(18px,4.6vw,26px)/1.6 Georgia;white-space:pre-line;text-align:center;padding:24px 4px;background:#ffe5bd;color:#4a2631;border-radius:4px;outline:none}
-.bottom{text-align:center}.bare{background:none;border:none;color:var(--quiet);min-height:48px;font-size:14px}
+#startActions{display:grid;gap:8px;margin:12px 0 16px}#startActions[hidden]{display:none}#startActions .choice{width:100%;min-height:44px}#sceneFeedback{padding:0 16px;font-size:13px;text-decoration:underline;text-underline-offset:3px}.bottom{text-align:center}.bare{background:none;border:none;color:var(--quiet);min-height:48px;font-size:14px}
 @media(max-width:680px){body{display:block}main{padding-top:env(safe-area-inset-top)}.frame{border-radius:0}.story{padding:23px 6% 25px;background:transparent;box-shadow:none}.choice{background:#ffffff09}}
 @media(max-height:740px){.story{padding:16px 5%}h1{font-size:26px;margin:7px 0 12px}.narration{font-size:15px;line-height:1.4}#controls{margin-top:14px;gap:6px}.choice{min-height:44px;padding:9px 13px}}
 @media(min-width:1000px){main{width:min(95%,1280px);display:grid;grid-template-columns:58% 42%;align-items:center}.frame{border-radius:12px;box-shadow:0 32px 80px #03011880}.story{background:none;padding:0 0 0 10%;box-shadow:none}.bottom{grid-column:2}}
@@ -103,8 +103,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <body data-tone="night"><main>
 <div class="frame"><div class="picture" id="picture"><canvas id="screen" width="960" height="576" role="img" aria-label="Зимний город с верхнего этажа"></canvas><button type="button" class="look" id="lookPlate" aria-label="Рассмотреть тарелку на подоконнике" hidden></button><button type="button" class="look" id="lookMap" aria-label="Развернуть карту на подоконнике" hidden></button><button type="button" class="look" id="lookBracelet" aria-label="Рассмотреть браслет на подоконнике" hidden></button>
 <button type="button" class="snowflake" id="flake" aria-label="Поймать снежинку" hidden><svg viewBox="0 0 33 33" role="img" aria-hidden="true"><g fill="none" stroke="#fff9dc" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"><path d="M16.5 3V30M3 16.5H30M7 7L26 26M26 7L7 26"/><path d="M12 5L16.5 10 21 5M12 28L16.5 23 21 28M5 12L10 16.5 5 21M28 12L23 16.5 28 21"/></g><g fill="none" stroke="#548ba8" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M16.5 3V30M3 16.5H30M7 7L26 26M26 7L7 26"/><path d="M12 5L16.5 10 21 5M12 28L16.5 23 21 28M5 12L10 16.5 5 21M28 12L23 16.5 28 21"/></g><path fill="#fffdf3" d="M14 14h5v5h-5z"/></svg></button></div></div>
-<section class="story" id="story" aria-live="polite"><p class="kicker" id="kicker"></p><h1 id="title" tabindex="-1"></h1><p class="narration" id="narration"></p><div class="letter" id="letter" tabindex="-1" hidden></div><div id="controls"></div></section>
-<div class="bottom"><button type="button" class="bare" id="restart" hidden>Вернуться к началу</button></div>
+<section class="story" id="story" aria-live="polite"><p class="kicker" id="kicker"></p><h1 id="title" tabindex="-1"></h1><div id="startActions" hidden><button type="button" class="choice message-trigger" id="startMessage" aria-controls="letter" aria-expanded="false">Моё послание</button><button type="button" class="choice feedback-trigger" id="startFeedback">Обязательные предложения и отзыв</button></div><p class="narration" id="narration"></p><div class="letter" id="letter" tabindex="-1" hidden></div><div id="controls"></div></section>
+<div class="bottom"><button type="button" class="bare" id="sceneFeedback" hidden>К отзыву</button><button type="button" class="bare" id="restart" hidden>Вернуться к началу</button></div>
 <noscript><p>Чтобы открыть историю, откройте страницу в браузере с включённым JavaScript.</p></noscript>
 </main>
 <dialog id="feedbackDialog" aria-labelledby="feedbackTitle">
@@ -122,7 +122,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </dialog>
 <script>
 'use strict';
-const LETTER="Пока так… чат постараюсь прикрутить на днях. Раз теперь есть место для текста:\n-с вас идеи и желательно сюжет, хотя бы по некоторым развилкам \n-10 класс и 1 сентября я учту\n-ответ на твой вопрос: сделал, потому что ограничение в 70 символов не давало мне отправить слова-не играю в игры и тд\nА без этого я не мог уйти \nА раз делать то хоть сколько то интересно \nВсе остальное это уже дело интереса, нежелания работать в последний день года и приятность воспоминаний в процессе разработки";
+const LETTER="Пока так… чат постараюсь прикрутить на днях. Раз теперь есть место для текста:\n-с вас идеи и желательно сюжет, хотя бы по некоторым развилкам \n-10 класс и 1 сентября я учту\n-ответ на твой вопрос: сделал, потому что ограничение в 70 символов не давало мне отправить слова-не играю в игры и тд\nА без этого я не мог уйти \nА раз делать то хоть сколько то интересно \nВсе остальное это уже дело интереса, нежелания работать в последний день года и приятность воспоминаний в процессе разработки\n\nИнтимные моменты….\nОписание нужно. Опишешь->добавлю\nНу и отсылки нужны на какие то события. Я вот вспомнил поцелуй на углу олимпийца, но деталей не помню, придется придумать \nА остальное с ВАС\nНу и в целом большую часть уж можно придумать, оставив наши моменты лишь в основе \nКрч давайте, думайте, пишите \nМне еще эти мини игры надо в человеческий вид привести и добавить им смысл, а то бестолковые какие то";
 const $=id=>document.getElementById(id);
 const ctx=$('screen').getContext('2d');ctx.imageSmoothingEnabled=false;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -395,7 +395,7 @@ function gotoScene(next,patch={}){
 }
 function pickFlake(){let s=S[scene];if(!s.flake)return;gotoScene(s.flake,scene==='forest'?{looped:true,late:true}:{mapClue:true})}
 function restartStory(){resetFeedback();state=initial();gotoScene('arrival')}
-function showLetter(){if(!S[scene].end)return;revealed=!revealed;render(false);(revealed?$('letter'):$('controls').querySelector('.message-trigger')).focus()}
+function showLetter(){if(scene!=='arrival'&&!S[scene].end)return;revealed=!revealed;render(false);(revealed?$('letter'):scene==='arrival'?$('startMessage'):$('controls').querySelector('.message-trigger')).focus()}
 
 // Native form, optional HTTPS feedback collector.
 // No external requests until the player explicitly submits and the owner has
@@ -413,9 +413,9 @@ function feedbackStatus(message,error=false){
  const el=$('feedbackStatus');el.textContent=message;el.classList.toggle('error',error);
 }
 function showFeedback(){
- if(!S[scene].end)return;
+ if(!S[scene])return;
  const dialog=$('feedbackDialog'),form=$('feedbackForm'),connected=!!feedbackEndpoint();
- if(feedbackFor!==scene){form.reset();feedbackFor=scene;feedbackAttempt=null;feedbackVersion++}
+ if(feedbackFor===null){form.reset();feedbackAttempt=null;feedbackVersion++}feedbackFor=scene;
  $('feedbackSubmit').textContent=connected?'Отправить мне':'Проверить отзыв';
  $('feedbackReview').removeAttribute('aria-invalid');$('feedbackSuggestions').removeAttribute('aria-invalid');
  if(!feedbackBusy)feedbackStatus('');
@@ -439,7 +439,7 @@ async function submitFeedback(event){
  if(review.length>2000||suggestions.length>2000){feedbackStatus('В каждом поле должно быть не больше 2 000 символов.',true);return}
  const endpoint=feedbackEndpoint();
  if(!endpoint){feedbackStatus('Проверка пройдена. Тестовый отзыв не отправлен и не сохранён.');return}
- if(!feedbackFor||!S[feedbackFor]?.end){feedbackStatus('Открой форму в конце истории.',true);return}
+ if(!feedbackFor||!S[feedbackFor]){feedbackStatus('Открой форму отзыва.',true);return}
  const signature=JSON.stringify([review,suggestions]);
  if(feedbackAttempt?.signature!==signature){
   if(!globalThis.crypto?.randomUUID){feedbackStatus('Отправка недоступна в этом браузере. Открой игру по HTTPS.',true);return}
@@ -467,6 +467,7 @@ async function submitFeedback(event){
 $('feedbackForm').addEventListener('submit',submitFeedback);
 for(const id of ['feedbackReview','feedbackSuggestions'])$(id).addEventListener('input',()=>{if($(id).value.trim()){$(id).removeAttribute('aria-invalid');if(!feedbackBusy)feedbackStatus('')}});
 $('feedbackClose').addEventListener('click',closeFeedback);
+ $('startMessage').addEventListener('click',showLetter);$('startFeedback').addEventListener('click',showFeedback);$('sceneFeedback').addEventListener('click',showFeedback);
 $('feedbackDialog').addEventListener('close',()=>{if(feedbackOpener?.isConnected)feedbackOpener.focus({preventScroll:true})});
 function extraHands(){
  document.getElementById('palm-extra')?.remove();
@@ -543,6 +544,7 @@ function render(focus){
  $('letter').textContent=revealed?LETTER:'';$('letter').hidden=!revealed;
  $('flake').hidden=!s.flake||state.looped;$('lookPlate').hidden=scene!=='sill';$('lookMap').hidden=scene!=='sill';$('lookBracelet').hidden=scene!=='sill';
  $('restart').hidden=!s.end;
+ $('startActions').hidden=scene!=='arrival';$('startMessage').setAttribute('aria-expanded',String(revealed));$('sceneFeedback').hidden=scene==='arrival'||!!s.end;
  $('controls').replaceChildren();
  const choices=s.end?[{label:'Моё послание',action:showLetter,message:true},{label:'Обязательные предложения и отзыв',action:showFeedback,feedback:true}]:s.choices(state);
  for(const c of choices){let b=document.createElement('button');b.type='button';b.className='choice'+(choices.length===1?' sole':'')+(c.feedback?' feedback-trigger':'')+(c.message?' message-trigger':'');if(c.message)b.setAttribute('aria-expanded',String(revealed));b.textContent=c.label;b.addEventListener('click',()=>{if(myRev!==revision)return;if(scene==='intimacy'&&!reduce&&performance.now()-entered<3700)return;if(c.action)c.action();else gotoScene(c.next,c.patch)});if(scene==='intimacy'&&!reduce){b.disabled=true;b.style.opacity=0;setTimeout(()=>{b.disabled=false;b.style.opacity=1},3750)}$('controls').append(b)}
