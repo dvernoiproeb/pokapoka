@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Письмо</title>
+<style>
+:root{color-scheme:light;--bg:#fff7eb;--panel:#fffdf6;--line:#ead9c6;--ink:#403642;--muted:#776775;--gold:#a17649;--teal:#51877c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#ffe4d2 0%,#fff5e7 46%,#eef8f0 100%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
+button:focus-visible{outline:2px solid #995a73;outline-offset:3px}
+main{width:min(100%,660px);margin:auto;padding:max(20px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom))}
+.frame{padding:7px;border:1px solid #e4cbb9;background:#fff9ed;box-shadow:0 0 0 3px #ffffff90,0 13px 28px #bc8e7133;border-radius:4px;position:relative}
+canvas{display:block;width:100%;height:auto;aspect-ratio:5/3;image-rendering:pixelated;background:#d9ebe7}
+.story{margin-top:16px;padding:17px 19px 19px;border:1px solid var(--line);background:linear-gradient(145deg,#fffdfa,#fff7ed);border-radius:8px;box-shadow:0 5px 16px #b58b6a12}
+.kicker{font-size:11px;font-weight:650;letter-spacing:1.6px;color:var(--gold);margin:0 0 5px}
+h2{font-size:22px;line-height:1.25;font-weight:650;margin:0 0 10px;letter-spacing:-.3px}
+#narration{margin:0;color:#594b56;font-size:15px;line-height:1.65;white-space:pre-line}
+#controls{margin-top:15px;display:grid;gap:8px}
+.choice{display:grid;grid-template-columns:1fr 15px;align-items:center;text-align:left;gap:8px;width:100%;min-height:46px;padding:11px 13px;border:1px solid #e6d3c4;background:#fffdf8;line-height:1.35;font-size:14px;border-radius:6px;transition:background .15s}
+.choice:hover{background:#ffeadf;border-color:#cba68f}
+.choice:active{transform:translateY(1px)}
+.choice .arrow{color:#946f63;font:18px/1 ui-monospace,monospace;text-align:right}
+.choice.advance{border-color:#d3a18a;background:#ffe8d9;color:#654235;font-weight:600}
+.choice.advance:hover{background:#fbd8c5}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;color:var(--muted)} .bottom #skip{margin-left:auto}
+.inventory{display:flex;align-items:center;gap:9px;min-width:0;font:12px/1.3 system-ui,sans-serif}
+#item-icon{width:26px;height:26px;flex:none;image-rendering:pixelated;border:1px solid var(--line);background:#fffaf0;border-radius:4px}
+.bare{background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;color:#776775;font-size:13px;padding:9px 0;white-space:nowrap;min-height:44px}
+.bare:hover{color:var(--ink)}
+.letter{font:18px/1.8 Georgia,"Times New Roman",serif;color:#513d46;white-space:pre-line;margin:14px 0 0;overflow-wrap:break-word;text-align:left;border-top:1px solid #e9cfc5;padding-top:15px}
+.story.finale{text-align:center;background:linear-gradient(145deg,#fff9ee,#fff1ed);border-color:#edcfc3}
+.story.finale h2{color:#955b62;font:500 clamp(23px,6.3vw,34px)/1.35 Georgia,"Times New Roman",serif;letter-spacing:-.35px;margin:6px 0 14px}
+.story.finale .choice{display:block;text-align:center;border-radius:40px;padding:13px 20px;background:#ca7f86;color:#fff;border:1px solid #b66f76;font-size:15px}
+.story.finale .choice:hover{background:#ac6870}
+.story.finale .choice .arrow{display:none}
+[hidden]{display:none!important}
+@media(min-width:700px){main{padding-top:32px}}
+@media(max-width:360px){main{padding-left:12px;padding-right:12px}.story{padding:14px}.choice{padding:9px}}
+@media(prefers-reduced-motion:no-preference){.story.enter{animation:appear .24s ease-out}@keyframes appear{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}}
+</style>
+</head>
+<body>
+<main>
+<div class="frame"><canvas id="screen" width="160" height="96" role="img" aria-label="Зимняя улица и свет в старом зале"></canvas></div>
+
+<section class="story" aria-live="polite">
+<p class="kicker" id="kicker"></p>
+<h2 id="title" tabindex="-1"></h2>
+<p id="narration"></p>
+<div id="letter" class="letter" tabindex="-1" hidden></div>
+
+<div id="controls"></div>
+</section>
+<div class="bottom"><div class="inventory" id="inventory" hidden><canvas id="item-icon" width="24" height="24" aria-hidden="true"></canvas><span id="inventory-text"></span></div><button id="skip" class="bare" type="button">К письму</button></div>
+
+</main>
+<script>
+'use strict';
+const LETTER='я в эти игры больше не играю\nпока пока';
+const scenes=[
+ {k:'23:41',title:'Последний вечер',text:'Девушка поднимается на пентхаусный этаж подъезда. На лестничной клетке тепло, а за большим окном светится зимний город.',alt:'Девушка с чёрными волосами и розовой юбкой поднимается по лестнице на пентхаусный этаж',choices:[
+ ['Подняться на площадку','На последней ступеньке открывается вид на город.'],
+ ['На секунду остановиться','На лестнице тихо. За окном неспешно падает снег.'],
+ ['Посмотреть на часы','23:41. До полуночи есть время. Спешить уже некуда.']]},
+ {k:'23:46',title:'Место для двоих',text:'У большого окна на площадке есть широкий подоконник. На нём лежит карта, нарисованная на бумаге: часть дороги уже пройдена, часть осталась пунктиром.',alt:'Девушка на лестничной площадке у панорамного окна с бумажной картой на подоконнике',choices:[
+ ['Открыть карту','На карте отмечены знакомые места. Пройденное не становится менее настоящим, когда остаётся позади.'],
+ ['Посмотреть на место рядом','Рядом есть место для двоих. Сегодня там тихо.'],
+ ['Просто постоять рядом','Не всё прошлое нужно пересматривать, чтобы помнить о нём.']]},
+ {k:'23:51',title:'Дальше карты пусто',text:'На карте от последней точки тянется пунктир. Там, где дорога должна была продолжиться, осталось пустое место.',alt:'Карта с пройденной дорогой и незавершённым пунктирным маршрутом',choices:[
+ ['Проследить пунктир','Пунктир уходит вдаль и обрывается. Не всякая дорога, которую представляешь, становится настоящей.'],
+ ['Посмотреть на пройденное','Дорога до этой точки была настоящей. Дальше у неё может быть другой маршрут.'],
+ ['Отвести взгляд','Снаружи падает снег. Неизвестное остаётся неизвестным.']]},
+ {k:'23:55',title:'Что взять с собой?',text:'На подоконнике лежат глиняная тарелка с узором оренбургского платка и кожаный браслет. Можно взять что-то одно или оставить всё на месте.',alt:'На подоконнике глиняная тарелка с белым ажурным узором оренбургского платка и кожаный браслет',choices:[
+ ['Взять глиняную тарелку','Ажурный узор на глине напоминает о времени, которое было.','plate'],
+ ['Взять кожаный браслет','Девушка берёт браслет. Маленькая вещь, которую можно сохранить.','bracelet'],
+ ['Оставить всё здесь','Иногда достаточно просто помнить. Руки остаются свободными.','none']]},
+ {k:'23:59',title:'До полуночи',text:'В окнах отражаются огоньки. На подоконнике лежит закрытый конверт. До нового года осталась одна минута.',alt:'Девушка у окна на лестничной площадке, закрытый конверт и часы перед полуночью',choices:[
+ ['Взглянуть на карту','На бумаге ещё видна старая дорога. Она остаётся там, даже когда настало время идти дальше.'],
+ ['Сложить карту','Карта сложена. За окном всё так же падает снег.'],
+ ['Побыть в тишине','За окном часы переходят на полночь. В воздухе вспыхивают огоньки.']]},
+ {k:'00:00',title:'Навсегда мистер и миссис 2019',text:'',alt:'Парень в светлой рубашке с бабочкой, тёмно-синих брюках и серых кедах со свушем Nike, девушка с чёрными волосами в розовой юбке и чёрных балетках; оба в золотых коронах'}
+];
+const ctx=document.querySelector('#screen').getContext('2d');ctx.imageSmoothingEnabled=false;
+const ico=document.querySelector('#item-icon').getContext('2d');const $=id=>document.getElementById(id);
+let scene=0,item='none',mode='choice',revealed=false,raf=0,start=performance.now(),focusNext=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const p=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
+const line=(x,y,x2,y2,c)=>{let dx=Math.abs(x2-x),sx=x<x2?1:-1,dy=-Math.abs(y2-y),sy=y<y2?1:-1,e=dx+dy;while(true){p(x,y,1,1,c);if(x===x2&&y===y2)break;let e2=2*e;if(e2>=dy){e+=dy;x+=sx}if(e2<=dx){e+=dx;y+=sy}}};
+const poly=(pts,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(...pts[0]);pts.slice(1).forEach(pt=>ctx.lineTo(...pt));ctx.closePath();ctx.fill()};
+const font=(s,x,y,c='#eab97a',size=7)=>{ctx.fillStyle=c;ctx.font=size+'px monospace';ctx.textBaseline='top';ctx.fillText(s,x,y)};
+const rng=(seed)=>()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+const r=rng(3112),snow=Array.from({length:38},()=>[r()*160,r()*96,r()*1.1+.5,r()>.8?2:1]),stars=Array.from({length:26},()=>[r()*160,r()*45]);
+const C={sky:'#202c43',dark:'#141a28',wall:'#303b50',warm:'#dca970',amber:'#ecc98b',shade:'#202738',blue:'#7b9ba8',snow:'#bcc9d0',snow2:'#9eafbf'};
+function envelope(x,y){p(x,y,22,12,'#66513f');p(x+1,y+1,20,10,'#e2c99e');line(x+1,y+1,x+11,y+7,'#a88a64');line(x+20,y+1,x+11,y+7,'#a88a64');line(x+1,y+10,x+8,y+5,'#b09876');line(x+20,y+10,x+14,y+5,'#b09876');p(x+10,y+6,3,2,'#ac6f61')}
+function plate(x,y){
+ // Terracotta plate with geometric openwork shawl motif.
+ p(x+3,y,10,1,'#b67b65');p(x+1,y+1,14,2,'#c38b72');p(x,y+3,16,7,'#aa6d5f');p(x+1,y+10,14,2,'#a16a5d');p(x+3,y+12,10,1,'#925f53');p(x+2,y+2,12,9,'#d8a18a');p(x+3,y+3,10,7,'#b97d6a');
+ const ivory='#fff3d4';
+ for(const [a,b] of [[4,3],[6,3],[8,3],[10,3],[12,3],[3,5],[3,7],[3,9],[12,5],[12,7],[12,9],[4,10],[6,10],[8,10],[10,10],[12,10]])p(x+a,y+b,1,1,ivory);
+ line(x+8,y+3,x+12,y+6,ivory);line(x+12,y+6,x+8,y+10,ivory);line(x+8,y+10,x+4,y+6,ivory);line(x+4,y+6,x+8,y+3,ivory);p(x+8,y+6,1,1,ivory);p(x+6,y+6,1,1,ivory);p(x+10,y+6,1,1,ivory)
+}
+function bracelet(x,y){
+ p(x+4,y+1,12,2,'#926447');p(x+2,y+3,16,2,'#a47353');p(x+1,y+5,4,5,'#936244');p(x+15,y+5,4,5,'#79523e');p(x+3,y+10,14,2,'#79523e');p(x+5,y+12,10,1,'#684735');p(x+5,y+3,10,1,'#c39263');p(x+5,y+10,10,1,'#b27b53');p(x+15,y+6,5,4,'#c7a576');p(x+16,y+7,3,2,'#62483a');p(x+19,y+6,1,4,'#e1c491');p(x+7,y+10,1,1,'#edd3a6');p(x+10,y+10,1,1,'#edd3a6')
+}
+function miniGirl(x,y,seated=false){
+ // Same black-haired girl as in the final, without her crown.
+ p(x+2,y+19,13,2,'#9fb5a9');
+ p(x+3,y+1,11,11,'#44383b');p(x+4,y,9,3,'#302b30');p(x+6,y+3,6,6,'#cf987a');p(x+5,y+2,8,2,'#383036');p(x+3,y+4,3,7,'#393036');p(x+12,y+3,2,8,'#393036');
+ p(x+6,y+9,6,2,'#c68f72');p(x+4,y+10,10,5,'#fff6ed');p(x+3,y+11,2,4,'#d7a185');p(x+13,y+11,2,4,'#d7a185');p(x+5,y+14,8,2,'#e58eac');p(x+4,y+16,10,2,'#edabc0');
+ if(seated){p(x+10,y+17,4,2,'#ca9478');p(x+12,y+19,4,1,'#25272c')}else{p(x+6,y+18,2,2,'#cf987a');p(x+11,y+18,2,2,'#cf987a');p(x+5,y+20,4,1,'#27272d');p(x+10,y+20,4,1,'#27272d')}
+}
+function snowing(t,clip=null){ctx.save();if(clip){ctx.beginPath();ctx.rect(...clip);ctx.clip()}for(const [x,y,v,w] of snow){const a=Math.floor((x+t*v*.3)%160),b=Math.floor((y+t*v*.65)%96);p(a,b,w,1,w===2?'#fffdf2':'#eef7f1')}ctx.restore()}
+function panorama(t,x=11,y=10,w=66,h=37,festive=false){
+ p(x-2,y-2,w+4,h+4,'#c7a99c');p(x,y,w,h,'#b9dbe3');p(x,y+15,w,h-15,'#e1e9df');
+ // distant city roofs visible from the upper floor
+ for(let i=0;i<6;i++){let xx=x+2+i*Math.floor((w-3)/6),hh=[11,17,14,21,12,16][i];p(xx,y+h-hh-1,Math.floor(w/6)-1,hh,'#96b6bd');p(xx+1,y+h-hh-1,Math.floor(w/6)-3,1,'#e4f2ee');for(let j=0;j<hh-5;j+=5){p(xx+2,y+h-hh+3+j,2,2,'#fff0b0');p(xx+5,y+h-hh+3+j,1,1,'#e3ce9c')}}
+ p(x,y+h-2,w,2,'#eef5ef');snowing(t,[x,y,w,h]);if(festive){for(let j=0;j<3;j++){let cx=x+13+j*18,cy=y+7+j%2*4;let ray=2+(Math.floor(t/2+j)%3);sparkle(cx,cy,'#fff8c7',ray);p(cx-ray-2,cy-2,1,1,'#db9cb3');p(cx+ray+2,cy+3,1,1,'#db9cb3')}}
+ p(x+Math.floor(w/2),y,2,h,'#d7c8b7');p(x,y+Math.floor(h/2),w,2,'#d7c8b7');p(x-3,y+h,w+6,3,'#f9e9d2');p(x-3,y+h+3,w+6,1,'#ae9085')
+}
+function landing(t,festive=false){
+ p(0,0,160,96,'#f4dbd1');p(0,0,160,12,'#efcabd');p(0,60,160,36,'#dbc5b0');p(0,58,160,2,'#c1a291');
+ // tiled floor perspective
+ for(let y=65;y<96;y+=8){p(0,y,160,1,'#c4aa95');for(let x=0;x<160;x+=32)p(x+(y%3)*8,y-7,1,7,'#c4aa95')}
+ // wall height, door and high panoramic window
+ panorama(t,18,12,87,39,festive);
+ p(117,9,36,49,'#b28e80');p(119,11,32,47,'#d6b49b');p(121,13,28,44,'#e6c6ab');p(134,13,2,44,'#d0aa92');p(125,14,5,39,'#f4d8b8');p(143,38,4,2,'#94736a');p(141,37,2,4,'#b9a78f');
+ // wall lamp
+ p(108,20,5,10,'#c39d78');p(107,16,7,5,'#fff0b6');p(106,14,9,2,'#e0ad85');p(108,21,4,5,'#fff4bf');poly([[107,25],[114,25],[118,42],[103,42]],'#f7dfb4');
+ // foreground stairwell opening and pink brass railing
+ p(0,68,31,28,'#b5a28f');for(let y=69,i=0;y<96;y+=5,i++){p(0,y,31-i*3,2,'#e9d1b4');p(0,y+2,31-i*3,3,'#c3a991')}
+ p(29,63,2,33,'#956f65');p(28,62,4,2,'#a5766e');p(3,78,2,17,'#956f65');p(14,72,2,22,'#956f65');p(23,66,2,25,'#956f65');line(2,77,30,61,'#9b7569');line(2,78,30,62,'#d6a990');
+}
+function street(t){
+ landing(t);
+ // girl on top of stair, small rail in foreground
+ miniGirl(37,66);
+ p(48,58,4,3,'#e9d3ba');p(60,58,4,3,'#e9d3ba');
+}
+function roomBase(t){landing(t)}
+function paper(x,y){p(x,y,22,13,'#ccb8a0');p(x+1,y+1,20,11,'#fff7df');line(x+4,y+9,x+9,y+6,'#d19e9c');line(x+9,y+6,x+15,y+7,'#d19e9c');p(x+15,y+7,2,2,'#d19e9c');p(x+17,y+5,2,1,'#c0c6a9')}
+function sittingRoom(t,letter=false){
+ // Wide window sill made the focal point; girl is standing, not sitting.
+ roomBase(t);p(14,51,95,3,'#f7e5cd');p(14,54,95,2,'#bda08c');p(16,56,91,3,'#dbbda7');
+ if(letter){envelope(71,40);if(item==='plate')plate(50,40);if(item==='bracelet')bracelet(48,40)}else paper(70,40);
+ miniGirl(87,66);if(letter){font('23:59',125,5,'#935f64',6)}
+}
+function mapScene(t){
+ p(0,0,160,96,'#dcbda9');p(4,4,152,88,'#bca28e');p(7,7,146,82,'#fff3d6');
+ for(let x=11;x<151;x+=9)p(x,9,1,78,'#f1e4c9');for(let y=10;y<88;y+=9)p(9,y,142,1,'#f1e4c9');
+ poly([[8,50],[24,31],[33,41],[43,24],[66,51],[64,72],[8,83]],'#d9e8cb');poly([[88,8],[110,27],[124,17],[152,42],[152,8]],'#dceacb');poly([[90,61],[112,50],[140,67],[152,66],[152,88],[89,88]],'#d6e5c4');
+ for(const [x,y] of [[15,19],[38,16],[78,13],[104,39],[130,42],[111,78],[71,74],[23,77]]){p(x,y,1,8,'#acc4a5');poly([[x-4,y+4],[x,y-3],[x+4,y+4]],'#87b59a')}
+ const route=[[20,65],[39,65],[39,52],[62,52],[62,37],[82,37],[82,48],[99,48]];
+ for(let i=1;i<route.length;i++)line(...route[i-1],...route[i],'#bd7782');for(const [x,y] of [[20,65],[39,65],[62,52],[82,37],[99,48]]){p(x-2,y-2,5,5,'#b67e8a');p(x-1,y-1,3,3,'#ffe1c1')}
+ for(let x=101;x<=134;x+=4)p(x,48-Math.floor((x-101)/5),2,1,'#c8a9a0');p(134,38,8,8,'#f3e7d0');p(133,40,1,4,'#d7b6a7');p(142,40,1,4,'#d7b6a7');p(135,37,5,1,'#d7b6a7');p(135,46,5,1,'#d7b6a7');font('?',136,38,'#b58d83',6);p(10,10,2,75,'#f8e8c9');
+}
+function keepsake(t){
+ // close-up of the same top-floor window sill
+ p(0,0,160,96,'#f5dcd0');panorama(t,10,7,140,51);
+ p(0,61,160,35,'#cdb09b');p(0,60,160,4,'#f4e3cc');p(0,64,160,5,'#dfc5ae');p(0,89,160,3,'#f0d7b6');p(0,92,160,4,'#b89a84');line(5,84,154,84,'#ddc1a9');
+ if(item==='plate'&&mode!=='choice'){p(46,72,16,2,'#d0a98f')}else{plate(44,59);p(44,72,16,2,'#c29c81')}
+ if(item!=='bracelet'||mode==='choice'){bracelet(102,59);p(102,72,20,2,'#c0a08a')}
+ p(45,76,15,1,'#ece0c7');p(103,76,19,1,'#ece0c7');
+}
+function sparkle(x,y,c,size=1){p(x,y-size,1,size*2+1,c);p(x-size,y,size*2+1,1,c)}
+function crown(x,y){
+ p(x,y+2,2,7,'#caa04a');p(x+6,y,2,9,'#caa04a');p(x+12,y+2,2,7,'#caa04a');p(x+1,y+5,12,5,'#caa04a');p(x+2,y+6,10,3,'#ffde82');p(x+1,y+2,1,5,'#f9e69b');p(x+6,y,2,6,'#fce5a2');p(x+12,y+2,1,5,'#f9e69b');p(x+6,y+6,2,2,'#d77b89');p(x+1,y+10,12,1,'#aa8140')
+}
+function boy(x,y,blink){
+ // white shirt, trousers, sleeves, shoes
+ p(x+4,y+47,21,3,'#c5a9a0');p(x+8,y+30,8,17,'#344c73');p(x+17,y+30,8,17,'#344c73');p(x+8,y+31,1,17,'#263b5f');p(x+17,y+31,1,17,'#263b5f');p(x+6,y+45,10,4,'#8d969e');p(x+17,y+45,10,4,'#8d969e');p(x+5,y+49,11,1,'#e2ddcf');p(x+17,y+49,11,1,'#e2ddcf');line(x+7,y+47,x+10,y+48,'#f7f5eb');line(x+10,y+48,x+15,y+45,'#f7f5eb');line(x+18,y+47,x+21,y+48,'#f7f5eb');line(x+21,y+48,x+26,y+45,'#f7f5eb');
+ p(x+4,y+16,24,17,'#b4c3be');p(x+6,y+16,20,15,'#fffdf2');p(x+4,y+19,3,12,'#f6e8d9');p(x+27,y+19,3,12,'#f6e8d9');p(x+4,y+30,3,4,'#e7b292');p(x+27,y+30,3,4,'#e7b292');p(x+14,y+16,2,15,'#cdbfb0');p(x+15,y+22,1,1,'#926d69');p(x+15,y+26,1,1,'#926d69');
+ poly([[x+10,y+16],[x+15,y+20],[x+17,y+16]],'#d9d6c6');poly([[x+17,y+16],[x+18,y+20],[x+23,y+16]],'#d9d6c6');
+ p(x+13,y+13,6,4,'#dfa98c');p(x+12,y+18,3,3,'#33466a');p(x+18,y+18,3,3,'#33466a');p(x+15,y+19,3,1,'#33466a');p(x+7,y,19,14,'#a97862');p(x+8,y+2,17,12,'#f0bf9c');p(x+8,y,17,4,'#725444');p(x+6,y+3,4,9,'#725444');p(x+25,y+3,3,8,'#725444');p(x+10,y+5,13,1,'#e2af93');
+ p(x+12,y+8,2,blink?1:2,'#665254');p(x+20,y+8,2,blink?1:2,'#665254');p(x+10,y+11,3,1,'#e7948f');p(x+22,y+11,3,1,'#e7948f');p(x+16,y+11,3,1,'#ae766a');crown(x+10,y-10)
+}
+function girl(x,y,blink){
+ p(x+4,y+47,21,3,'#c5a9a0');p(x+10,y+34,5,13,'#ce9579');p(x+19,y+34,5,13,'#ce9579');p(x+8,y+46,8,3,'#29272d');p(x+19,y+46,8,3,'#29272d');
+ p(x+5,y+5,24,21,'#302b31');p(x+7,y+6,20,20,'#3e333b');p(x+8,y+18,18,13,'#fff7ed');p(x+5,y+18,5,13,'#fff2e5');p(x+24,y+18,5,13,'#fff2e5');p(x+5,y+29,4,4,'#ce967a');p(x+25,y+29,4,4,'#ce967a');
+ p(x+13,y+13,6,5,'#c78f73');poly([[x+10,y+28],[x+24,y+28],[x+29,y+39],[x+5,y+39]],'#cb6d8d');poly([[x+10,y+28],[x+24,y+28],[x+27,y+37],[x+7,y+37]],'#f6adc3');p(x+10,y+28,14,2,'#d685a1');p(x+12,y+32,1,5,'#e697b2');p(x+21,y+32,1,5,'#e697b2');p(x+7,y+37,20,2,'#e799b1');
+ p(x+8,y,19,16,'#392f36');p(x+9,y+2,17,13,'#d7a080');p(x+8,y,18,4,'#392f36');p(x+7,y+4,4,11,'#392f36');p(x+24,y+3,4,13,'#392f36');p(x+13,y+5,10,1,'#cb9379');p(x+12,y+8,2,blink?1:2,'#76545a');p(x+21,y+8,2,blink?1:2,'#76545a');p(x+11,y+12,3,1,'#cd8a8b');p(x+23,y+12,3,1,'#cd8a8b');p(x+16,y+12,3,1,'#a46c69');crown(x+10,y-10)
+}
+const glints=Array.from({length:25},(_,i)=>[Math.floor(r()*150)+5,Math.floor(r()*70),Math.floor(r()*5)+1,i]);
+function firework(cx,cy,t,offset,col){
+ const progress=((reduce?8:t+offset)%20)/20;
+ const radius=3+Math.floor(progress*14);
+ const outer=radius,inner=Math.max(2,radius-3);
+ for(let i=0;i<8;i++){const angle=i*Math.PI/4;let x1=cx+Math.round(Math.cos(angle)*inner),y1=cy+Math.round(Math.sin(angle)*inner),x2=cx+Math.round(Math.cos(angle)*outer),y2=cy+Math.round(Math.sin(angle)*outer);line(x1,y1,x2,y2,col);if(progress>.5)p(x2+Math.sign(x2-cx)*2,y2+Math.sign(y2-cy)*2,1,1,'#fff8c7')}
+ if(progress<.25)sparkle(cx,cy,'#fff5ce',2)
+}
+function heart(x,y,size,col){
+ const pattern=['0110110','1111111','1111111','0111110','0011100','0001000'];
+ pattern.forEach((row,j)=>row.split('').forEach((v,i)=>{if(v==='1')p(x+i*size,y+j*size,size,size,col)}))
+}
+function finale(t){
+ // Same penthouse landing at midnight; through the high window are holiday lights.
+ landing(t);panorama(t,10,10,142,42,true);
+ firework(28,24,t,0,'#a96593');firework(132,25,t,8,'#ce857b');firework(83,18,t,4,'#e2af56');
+ // Hearts drift in the air near the crowned couple.
+ for(const [x,base,i] of [[35,27,0],[119,37,1],[78,13,2],[13,50,3],[140,55,4]]){
+  const shift=reduce?0:Math.floor((t+i*6)%20)/2;
+  const sz=i===2?2:1;
+  heart(x,Math.round(base-shift),sz,i%2===0?'#d57f9d':'#e7a2aa');
+ }
+ p(45,81,70,3,'#c2a996');p(54,80,52,3,'#c3ab97');
+ const bob=reduce?0:(Math.floor(t/11)%2),blink=!reduce&&Math.floor(t)%39===0;
+ boy(46,30+bob,blink);girl(83,30+(reduce?0:Math.floor((t+4)/11)%2),blink);
+ sparkle(39,20,'#fff9e0',2);sparkle(123,24,'#fff9e0',2);sparkle(28,53,'#fff9e0',1);sparkle(132,59,'#fff9e0',1)
+}
+function draw(t){t=(t-start)/(reduce?1e9:100);ctx.clearRect(0,0,160,96);if(scene===0)street(t);if(scene===1)sittingRoom(t);if(scene===2)mapScene(t);if(scene===3)keepsake(t);if(scene===4)sittingRoom(t,true);if(scene===5)finale(t);if(!reduce)raf=requestAnimationFrame(draw)}
+function drawIcon(){ico.clearRect(0,0,24,24);ico.fillStyle='#fff9ed';ico.fillRect(0,0,24,24);if(item==='plate'){ico.fillStyle='#b9816d';ico.fillRect(5,4,14,16);ico.fillRect(3,6,18,12);ico.fillStyle='#dca78f';ico.fillRect(5,6,14,12);ico.strokeStyle='#fff3d4';ico.beginPath();ico.moveTo(12,5);ico.lineTo(19,12);ico.lineTo(12,19);ico.lineTo(5,12);ico.closePath();ico.stroke();ico.fillStyle='#fff3d4';for(let i=7;i<=17;i+=3){ico.fillRect(i,7,1,1);ico.fillRect(i,16,1,1)}ico.fillRect(11,11,2,2)}else if(item==='bracelet'){ico.fillStyle='#926447';ico.fillRect(6,5,12,3);ico.fillRect(3,8,4,9);ico.fillRect(17,8,4,9);ico.fillRect(6,17,12,3);ico.fillStyle='#c38f65';ico.fillRect(7,6,10,1);ico.fillRect(7,17,10,1);ico.fillStyle='#d1b084';ico.fillRect(17,10,5,5);ico.fillStyle='#6b4838';ico.fillRect(18,11,3,3)}else{ico.strokeStyle='#d3bfae';ico.strokeRect(7.5,7.5,9,9)}}
+function button(label,index,onClick,advance=false){let b=document.createElement('button');b.type='button';b.className='choice'+(advance?' advance':'');let txt=document.createElement('span');txt.textContent=label;let arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='›';b.append(txt,arrow);b.addEventListener('click',onClick);return b}
+function render(){
+ let s=scenes[scene];$('screen').setAttribute('aria-label',s.alt);
+ $('kicker').textContent=s.k;$('kicker').hidden=scene===5;$('title').textContent=s.title;
+ $('letter').hidden=!revealed;$('letter').textContent=revealed?LETTER:'';
+ $('narration').hidden=scene===5||revealed;
+ if(mode==='choice')$('narration').textContent=s.text;
+ $('controls').replaceChildren();
+ $('skip').textContent=revealed?'Вернуться к началу':'К письму';
+ $('skip').hidden=scene===5&&!revealed;
+ $('inventory').hidden=item==='none'||scene===5;$('inventory-text').textContent=({plate:'Глиняная тарелка',bracelet:'Кожаный браслет',none:''}[item]);drawIcon();
+ if(!revealed&&scene<5&&mode==='choice'){
+ s.choices.forEach((c,i)=>$('controls').append(button(c[0],i,()=>{if(mode!=='choice')return;if(c[2])item=c[2];mode='reaction';render();$('narration').textContent=c[1];$('controls').firstElementChild.focus({preventScroll:true})})))
+ }else if(!revealed&&scene<5){
+ $('controls').append(button('Дальше',0,()=>{scene++;mode='choice';focusNext=true;render()},true));
+ }else if(!revealed){
+ $('controls').append(button('Открыть письмо',0,()=>showLetter(),true));
+ }
+ let story=document.querySelector('.story');story.classList.toggle('finale',scene===5);story.classList.remove('enter');void story.offsetWidth;story.classList.add('enter');
+ if(focusNext){$('title').focus({preventScroll:true});focusNext=false}
+ if(reduce)draw(start);
+}
+function goFinal(){scene=5;mode='choice';revealed=false;focusNext=true;render();}
+function showLetter(){if(scene!==5)return;revealed=true;render();$('letter').focus();}
+function restart(){scene=0;item='none';mode='choice';revealed=false;focusNext=true;render();window.scrollTo(0,0)}
+$('skip').addEventListener('click',()=>revealed?restart():goFinal());
+render();draw(start);
+</script>
+</body>
+</html>
