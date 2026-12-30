@@ -3,6 +3,10 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#fff4dc">
 <title>02:00</title>
+<link rel="manifest" href="./winter.webmanifest">
+<link rel="apple-touch-icon" href="./winter-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{color-scheme:dark;--accent:#ffd39e;--ink:#ffefe0;--quiet:#e3ba94;--edge:#fed1a33d;--accentbg:#493344;--surface:#201a30}
 *{box-sizing:border-box}
@@ -197,31 +201,42 @@ h1{text-align:center;font:bold clamp(26px,7vw,35px)/1.08 Georgia,serif;letter-sp
 @media(max-width:355px){#mail header{top:-11px}}
 @media(max-height:610px){#mail h2{font-size:23px}#mail #letters{height:134px}#mail header{padding-bottom:4px;margin-bottom:4px}#mail .tick{margin:4px 0}#mail #mailBody{height:48px;margin:4px 0}#mail #sendMail{margin:3px 0}}
 
+
+#mail .mailDevice{padding:10px 13px 2px;margin:10px 0 14px;border:1px solid #e3b393;border-radius:14px;background:#fffaf195;font-size:14px}
+#mail .mailDevice p{margin:0 0 9px}
+#mail small{font-size:14px;display:block;color:#794536}
+#mail #pushNote{color:#802441}
+#mail #saveDevice{margin-bottom:10px}
+#mail [hidden]{display:none!important}
+#mail{color-scheme:light}
+#edition{color:var(--wine);opacity:.55;text-align:center;font:12px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:.045em;padding:0 0 8px;pointer-events:none}
+#mail .mailDevice p:empty{display:none}
 </style></head>
 <body data-tone="night"><main>
 <div class="frame"><div class="picture" id="picture"><canvas id="screen" width="960" height="576" role="img" aria-label="Зимний город с верхнего этажа"></canvas><button type="button" class="look" id="lookPlate" aria-label="Рассмотреть тарелку на подоконнике" hidden></button><button type="button" class="look" id="lookMap" aria-label="Развернуть карту на подоконнике" hidden></button><button type="button" class="look" id="lookBracelet" aria-label="Рассмотреть браслет на подоконнике" hidden></button>
 <button type="button" class="snowflake" id="flake" aria-label="Поймать снежинку" hidden><svg viewBox="0 0 33 33" role="img" aria-hidden="true"><g fill="none" stroke="#fff9dc" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"><path d="M16.5 3V30M3 16.5H30M7 7L26 26M26 7L7 26"/><path d="M12 5L16.5 10 21 5M12 28L16.5 23 21 28M5 12L10 16.5 5 21M28 12L23 16.5 28 21"/></g><g fill="none" stroke="#548ba8" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M16.5 3V30M3 16.5H30M7 7L26 26M26 7L7 26"/><path d="M12 5L16.5 10 21 5M12 28L16.5 23 21 28M5 12L10 16.5 5 21M28 12L23 16.5 28 21"/></g><path fill="#fffdf3" d="M14 14h5v5h-5z"/></svg></button></div></div>
 <section class="story" id="story" aria-live="polite"><p class="kicker" id="kicker"></p><h1 id="title" tabindex="-1"></h1><p class="narration" id="narration"></p><div class="letter" id="letter" tabindex="-1" hidden></div><p id="heartNote" role="status"></p><div id="controls"></div><div id="startActions" hidden><button type="button" class="choice message-trigger" id="startMessage" aria-controls="letter" aria-expanded="false">Моё послание</button><button type="button" class="choice feedback-trigger" id="startFeedback">Обязательные предложения и отзыв</button></div></section>
-<div class="bottom"><button type="button" class="bare" id="sceneFeedback" hidden>К отзыву</button><button type="button" class="bare" id="restart" hidden>Вернуться к началу</button><button type="button" class="bare" id="openMail"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"><path d="M5 18C-1 13 2 3 12 3s13 12 4 15c-2 1-5 1-7 0l-5 3Z"/><path d="M12 14C3 8 11 6 12 9c1-3 9-1 0 5Z"/></svg>Чат на двоих</button></div>
-<noscript><p>Чтобы открыть историю, откройте страницу в браузере с включённым JavaScript.</p></noscript>
+<div class="bottom"><button type="button" class="bare" id="sceneFeedback" hidden>К отзыву</button><button type="button" class="bare" id="restart" hidden>Вернуться к началу</button><button type="button" class="bare" id="openMail"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"><path d="M5 18C-1 13 2 3 12 3s13 12 4 15c-2 1-5 1-7 0l-5 3Z"/><path d="M12 14C3 8 11 6 12 9c1-3 9-1 0 5Z"/></svg>Чат на двоих</button><footer id="edition">version 1.2.0</footer></div>
+<noscript><p>Для игры нужен JavaScript.</p></noscript>
 </main>
 <dialog id="mail" aria-labelledby="mailTitle">
- <header><h2 id="mailTitle">На двоих</h2><button type="button" id="mailClose" aria-label="Закрыть чат и выйти">×</button></header>
+ <header><h2 id="mailTitle">На двоих</h2><button type="button" id="mailClose" aria-label="Закрыть чат">×</button></header>
  <div id="entry">
-  <p>Личный разговор по приглашению. Играть можно и без него.</p>
+  <p>Здесь только вы двое.</p>
   <label for="pass">Твой код или приглашение</label>
   <input id="pass" type="password" enterkeyhint="done" spellcheck="false" autocomplete="off" maxlength="128" placeholder="Вставь код сюда">
-  <label class="tick"><input type="checkbox" id="yesMail">Хочу общаться и разрешаю хранить сообщения в зашифрованном виде.</label>
+  <label class="tick"><input type="checkbox" id="yesMail">Хочу общаться. Сообщения будут зашифрованы.</label>
+  <label class="tick"><input id="rememberMail" type="checkbox">Запомнить меня здесь</label>
+  <small>Только на своём устройстве — чат откроется без кода.</small>
   <button type="button" class="mainMail" id="enterMail">Продолжить</button>
-  <details><summary>Как это работает</summary>
-   <p>Первый участник создаёт приглашение. Второй сам решает, вступать ли. Не используй чат, чтобы обойти блокировку. В игре нет контактов, поиска или рассылки.</p>
-   <p>Код даёт доступ к переписке. Не пересылай свой личный код. Проверь, кому передаёшь приглашение. Имя собеседника игра не проверяет.</p>
-   <p>Шифрование происходит на устройстве. Сервер хранит шифротекст, время, номер стороны и проверочные значения кодов. Не отправляй чувствительные данные. Можно сохранить копию или прекратить общение и удалить переписку для обоих.</p>
+  <details><summary>Какой код нужен?</summary>
+   <p>В первый раз — стартовый код или приглашение. Потом — твой личный код. Сохрани его для входа с другого устройства. Восстановить его нельзя.</p>
   </details>
  </div>
+ <div id="offlineMail" hidden><button type="button" id="retryMail">Повторить</button> <button type="button" id="forgetHere">Выйти</button></div>
  <section id="saveMail" hidden>
   <h3 id="joinTitle"></h3>
-  <p>Сохрани новый личный код в надёжном месте. После выхода он понадобится для входа. Восстановить его нельзя.</p>
+  <p>Сохрани этот код для входа. Он только твой. Восстановить его нельзя.</p>
   <textarea id="myCode" readonly autocomplete="off" aria-label="Новый личный код" rows="4"></textarea>
   <button id="copyMine" type="button">Скопировать личный код</button>
   <label class="tick"><input type="checkbox" id="savedMail">Мой код сохранён</label>
@@ -232,7 +247,7 @@ h1{text-align:center;font:bold clamp(26px,7vw,35px)/1.08 Georgia,serif;letter-sp
   <div class="mailbar"><span id="who"></span><button type="button" id="syncMail">Обновить</button></div>
   <div id="waiting">
    <p id="pairStatus"></p>
-   <p>Только по взаимному желанию. Передай приглашение лично, если тебя об этом попросили. Игра ничего не отправляет за тебя.</p>
+   <p>Поделись приглашением, только если вы оба этого хотите.</p>
    <div id="inviteBox" hidden>
     <textarea id="inviteText" aria-label="Одноразовое приглашение" readonly rows="4"></textarea>
     <button type="button" id="copyInvite">Скопировать приглашение</button>
@@ -246,15 +261,27 @@ h1{text-align:center;font:bold clamp(26px,7vw,35px)/1.08 Georgia,serif;letter-sp
    <label for="mailBody">Сообщение</label>
    <textarea id="mailBody" rows="2" maxlength="800" autocomplete="off" placeholder="Напиши что-нибудь…" spellcheck="false"></textarea>
    <button type="button" class="mainMail" id="sendMail">Отправить</button>
-   <label class="tick"><input id="bell" type="checkbox">Показывать «Новое сообщение» в открытом чате</label>
+   <label class="tick"><input id="bell" type="checkbox">Подсвечивать новые сообщения здесь</label>
+  </div>
+  <div class="mailDevice">
+   <p id="deviceNote"></p>
+   <button type="button" id="saveDevice" hidden>Запомнить вход</button>
+   <p id="pushNote" role="status"></p>
+   <button type="button" id="enablePush" class="mainMail" hidden>Включить уведомления</button>
+   <button type="button" id="disablePush" hidden>Отключить уведомления</button>
+   <details><summary>Мои устройства</summary>
+    <p>Можно запомнить до четырёх устройств. После выхода понадобится личный код.</p>
+    <p>При выходе уведомления отключатся. Переписка останется.</p>
+    <button type="button" id="forgetAll">Выйти на всех моих устройствах</button>
+   </details>
   </div>
   <div class="mailbar"><button type="button" id="exportMail">Скачать переписку</button><button type="button" id="signout">Выйти</button></div>
-  <details id="endDetail"><summary>Прекратить общение</summary><p>Оба потеряют доступ. Сообщения будут удалены из активной базы. Скачанные копии останутся у участников. Отменить это нельзя.</p>
-   <button id="stopMail" type="button">Удалить переписку и закрыть чат для обоих</button>
+  <details id="endDetail"><summary>Прекратить общение</summary><p>Переписка исчезнет у обоих навсегда. Скачанные копии останутся.</p>
+   <button id="stopMail" type="button">Закрыть чат и удалить всё</button>
   </details>
  </section>
  <p id="mailStatus" role="status"></p>
- <footer>Чат закроется 31 января 2027 года в 23:59 мск. Сохрани переписку заранее. Закрытие окна завершает вход.</footer>
+ <footer>Чат до 31 января 2027, 23:59 мск.</footer>
 </dialog>
 
 <dialog id="feedbackDialog" aria-labelledby="feedbackTitle">
@@ -266,7 +293,7 @@ h1{text-align:center;font:bold clamp(26px,7vw,35px)/1.08 Georgia,serif;letter-sp
   <textarea id="feedbackSuggestions" name="suggestions" required maxlength="2000" rows="3" placeholder="Что бы ты изменила?"></textarea>
   
   <div class="feedback-antispam" aria-hidden="true"><label for="feedbackWebsite">Оставьте пустым</label><input id="feedbackWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div><p id="feedbackStatus" class="feedback-status" role="status" aria-live="polite"></p>
-  <div class="feedback-actions"><button type="submit" class="choice sole" id="feedbackSubmit">Проверить отзыв</button></div>
+  <div class="feedback-actions"><button type="submit" class="choice sole" id="feedbackSubmit">Отправить мне</button></div>
  </form>
 
 </dialog>
@@ -824,8 +851,8 @@ async function submitFeedback(event){
  const review=$('feedbackReview').value.trim(),suggestions=$('feedbackSuggestions').value.trim();
  $('feedbackReview').removeAttribute('aria-invalid');$('feedbackSuggestions').removeAttribute('aria-invalid');
  if($('feedbackWebsite').value){feedbackStatus('Не удалось проверить форму. Попробуй снова.',true);return}
- if(!review){$('feedbackReview').setAttribute('aria-invalid','true');feedbackStatus('Напиши хотя бы несколько слов в поле «Отзыв».',true);$('feedbackReview').focus();return}
- if(!suggestions){$('feedbackSuggestions').setAttribute('aria-invalid','true');feedbackStatus('Напиши хотя бы несколько слов в поле «Предложения».',true);$('feedbackSuggestions').focus();return}
+ if(!review){$('feedbackReview').setAttribute('aria-invalid','true');feedbackStatus('Как тебе игра?',true);$('feedbackReview').focus();return}
+ if(!suggestions){$('feedbackSuggestions').setAttribute('aria-invalid','true');feedbackStatus('Что бы ты изменила?',true);$('feedbackSuggestions').focus();return}
  if(review.length>2000||suggestions.length>2000){feedbackStatus('В каждом поле должно быть не больше 2 000 символов.',true);return}
  const endpoint=feedbackEndpoint();
  if(!endpoint){feedbackStatus('Проверка пройдена. Тестовый отзыв не отправлен и не сохранён.');return}
@@ -837,7 +864,7 @@ async function submitFeedback(event){
  }
  const payload={submissionId:feedbackAttempt.submissionId,review,suggestions,website:$('feedbackWebsite').value};
  const version=feedbackVersion;
- feedbackBusy=true;$('feedbackSubmit').disabled=true;feedbackStatus('Отправляем отзыв…');
+ feedbackBusy=true;$('feedbackSubmit').disabled=true;feedbackStatus('Отправляю…');
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
  try{
   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
@@ -846,10 +873,10 @@ async function submitFeedback(event){
   if(result?.saved!==true||result.submissionId!==payload.submissionId)throw Error('Storage not confirmed');
   if(version===feedbackVersion){
    if(JSON.stringify([$('feedbackReview').value.trim(),$('feedbackSuggestions').value.trim()])===signature){$('feedbackForm').reset();feedbackAttempt=null;}
-   feedbackStatus(location.origin===FEEDBACK_PREVIEW_ORIGIN?'Тестовый отзыв и предложения сохранены.':'Спасибо. Отзыв и предложения сохранены.');
+   feedbackStatus(location.origin===FEEDBACK_PREVIEW_ORIGIN?'Тестовый отзыв и предложения сохранены.':'Спасибо, всё пришло!');
   }
  }catch{
-  if(version===feedbackVersion)feedbackStatus('Не удалось подтвердить сохранение. Введённое осталось в форме. Можно повторить отправку.',true)
+  if(version===feedbackVersion)feedbackStatus('Не удалось проверить, дошло ли. Текст на месте, попробуй ещё раз.',true)
  }finally{
   clearTimeout(timeout);feedbackBusy=false;$('feedbackSubmit').disabled=false
  }
@@ -990,7 +1017,10 @@ const show=(id,on)=>by(id).hidden=!on;
 const friendly=code=>({403:'Код не подходит, уже использован или доступ закрыт.',409:'Здесь уже 1 500 сообщений. Можно скачать переписку.',410:'Срок работы чата закончился.',429:'Слишком часто. Попробуй чуть позже.'}[code]||'Связь прервалась. Проверь подключение и попробуй ещё раз.');
 let generation=0,current=null,setup=null,readTask=null,timer,operation=false,retry=null,requests=new Set();
 function clear(){
- generation++;clearTimeout(timer);for(const req of requests)req.abort();requests.clear();
+ generation++;clearTimeout(timer);
+ show('offlineMail',false);by('rememberMail').checked=false;
+ for(const name of ['deviceNote','pushNote'])by(name).textContent='';
+ for(const name of ['saveDevice','enablePush','disablePush'])show(name,false);for(const req of requests)req.abort();requests.clear();
  current=setup=readTask=retry=null;operation=false;list.replaceChildren();
  for(const name of ['pass','myCode','inviteText','mailBody'])by(name).value='';
  for(const name of ['bell','yesMail','savedMail'])by(name).checked=false;
@@ -1006,12 +1036,6 @@ function expired(){
  clear();show('entry',false);note(friendly(410));return true
 }
 function leave(){clear();dialog.close()}
-by('openMail').onclick=()=>{
- if(expired()){by('openMail').hidden=true;return}
- clear();dialog.showModal();dialog.scrollTop=0;
- if(location.origin!==origin||!globalThis.crypto?.subtle){show('entry',false);note('Чат доступен в игре на GitHub Pages по HTTPS.')}
-};
-by('mailClose').onclick=leave;by('signout').onclick=leave;by('cancelMail').onclick=leave;
 dialog.oncancel=e=>{e.preventDefault();leave()};
 window.addEventListener('pagehide',()=>{if(dialog.open)leave()});
 if(Date.now()>=cutoff)by('openMail').hidden=true;
@@ -1042,7 +1066,7 @@ async function copy(id){
 }
 by('copyMine').onclick=()=>copy('myCode');by('copyInvite').onclick=()=>copy('inviteText');
 action('enterMail',async gen=>{
- if(!by('yesMail').checked){note('Подтверди участие, если хочешь войти.');return}
+ if(!by('yesMail').checked){note('Если хочешь общаться, поставь галочку.');return}
  const code=by('pass').value.trim();
  if(!/^(W0\.[\w-]{43}|[WI]1\.[\w-]{43}\.[\w-]{43})$/.test(code)){note('Вставь код целиком, без пробелов.');return}
  if(code.startsWith('W1.'))return login(code,gen);
@@ -1051,7 +1075,7 @@ action('enterMail',async gen=>{
  setup={first,code,personal};
  by('pass').value='';by('myCode').value=personal;
  by('joinTitle').textContent=first?'Создать личный чат':'Приглашение на двоих';
- by('activate').textContent=first?'Создать чат':'Принять приглашение и вступить';
+ by('activate').textContent=first?'Создать чат':'Вступить';
  show('entry',false);show('saveMail',true);dialog.scrollTop=0;by('myCode').focus();
 });
 action('activate',async gen=>{
@@ -1066,17 +1090,19 @@ action('activate',async gen=>{
  }
  await login(personal,gen);
 });
-async function login(code,gen){
- const keyPart=code.split('.')[2];
+async function login(code,gen,stored){
+ const keyPart=stored?.keyPart||code.split('.')[2];
  const key=await crypto.subtle.importKey('raw',decode(keyPart),'AES-GCM',false,['encrypt','decrypt']);
- const auth=await proof(code);
+ const auth=stored?.token||await proof(code);
  const data=await request({auth,op:'read',since:0},gen);
  if(!alive(gen))return;
- current={key,keyPart,auth,me:data.me,paired:data.paired,since:0,rows:[]};
+ current={key,keyPart,auth,saved:!!stored,me:data.me,paired:data.paired,since:0,rows:[]};
+ if(!stored&&by('rememberMail').checked)await remember(current,gen);
+ if(!alive(gen))return;
  setup=null;by('pass').value=by('myCode').value='';
  show('entry',false);show('saveMail',false);show('boxMail',true);dialog.scrollTop=0;
  by('who').textContent=data.me===1?'Мой чат':'Мы вдвоём';
- await sync(data);
+ await sync(data);if(alive(gen))settings(gen);
 }
 function schedule(){
  clearTimeout(timer);
@@ -1093,7 +1119,7 @@ async function receive(m,data,gen,initial){
   by('inviteText').value='';show('inviteBox',false)
  }else{
   const issued=data.valid>Date.now();
-  by('pairStatus').textContent=issued?'Приглашение доступно до '+new Date(data.valid).toLocaleString('ru-RU')+'. Ждём ответа.':'Здесь пока только ты. Приглашение действует до 48 часов.';
+  by('pairStatus').textContent=issued?'Приглашение до '+new Date(data.valid).toLocaleString('ru-RU')+'. Ждём ответа.':'Здесь пока только ты. Приглашение на два дня.';
   by('issue').textContent=issued?'Заменить приглашение':'Создать приглашение';
   show('revoke',issued);if(!issued){show('inviteBox',false);by('inviteText').value=''}
  }
@@ -1126,9 +1152,9 @@ function sync(first){
   }while(alive(gen));
   if(alive(gen)&&by('mailStatus').textContent===friendly(0))note('');
   return true
- })().catch(e=>{
+ })().catch(async e=>{
   if(alive(gen)){
-   if(e.status===403||e.status===410){clear();note(friendly(e.status))}
+   if(e.status===403||e.status===410){if(m.saved)await Promise.allSettled([localRecord('remove'),dropSubscription()]);if(alive(gen)){clear();note(friendly(e.status))}}
    else note(friendly(e.status))
   }
   return false
@@ -1170,14 +1196,191 @@ action('exportMail',async gen=>{
  if(!current.rows.length){note('Сообщений пока нет.');return}
  const link=document.createElement('a');
  link.href=URL.createObjectURL(new Blob([current.rows.map(row=>row.join('\n')).join('\n\n')],{type:'text/plain;charset=utf-8'}));
- link.download='Переписка.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);note('Скачанная копия не зашифрована. Храни её приватно.')
+ link.download='Переписка.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);note('В файле сообщения без шифрования.')
 });
 action('stopMail',async gen=>{
  const m=current;clearTimeout(timer);if(readTask)await readTask;
  if(!alive(gen))return;
  await request({op:'stop',auth:m.auth},gen);
  if(!alive(gen))return;
- clear();note('Чат закрыт для обоих. Сообщения удалены.')
+ await Promise.allSettled([localRecord('remove'),dropSubscription()]);if(!alive(gen))return;
+ clear();note('Чат закрыт. Переписка удалена.')
 });
+const applicationKey='BBYJK_yXania20Vgo3yediVEgH0v6t-XXoVc8nmNc_TAmCSK3Gd7SSowFMA39aeGZ9ugoys5AQdMt__jkGMxF6c';
+const apple=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const needsIcon=apple&&!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
+const support='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const slot='winter_chat_device_1';
+function localRecord(op,value){
+ return new Promise((resolve,reject)=>{
+  const q=indexedDB.open(slot,1);
+  q.onupgradeneeded=()=>q.result.createObjectStore('session');
+  q.onerror=q.onblocked=()=>reject(Error());
+  q.onsuccess=()=>{
+   const db=q.result,t=db.transaction('session',op==='read'?'readonly':'readwrite'),s=t.objectStore('session');
+   const job=op==='read'?s.get('local'):op==='write'?s.put(value,'local'):s.delete('local');
+   t.oncomplete=()=>{db.close();resolve(job.result)};
+   t.onabort=t.onerror=()=>{db.close();reject(Error())}
+  }
+ })
+}
+async function storeDevice(token,keyPart,expires){
+ const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const box=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,te.encode(JSON.stringify({token,keyPart,expires})));
+ await localRecord('write',{key,iv,box});
+ if((await resumeDevice())?.token!==token)throw Error()
+}
+async function resumeDevice(){
+ const r=await localRecord('read');
+ if(!r)return;
+ const saved=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:r.iv},r.key,r.box)));
+ if(Date.now()>=saved.expires){await localRecord('remove');return}
+ return saved
+}
+async function dropSubscription(){
+ const r=await navigator.serviceWorker?.getRegistration('./');
+ if(!r||r.scope!==new URL('./',location.href).href)return;
+ const sub=await r.pushManager?.getSubscription();
+ if(sub&&!await sub.unsubscribe()&&await r.pushManager.getSubscription())throw Error();
+ const notifications=await r.getNotifications?.({tag:'winter-mail'});
+ notifications?.forEach(n=>n.close())
+}
+function detached(op,auth){
+ return fetch(endpoint,{method:'POST',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true,signal:AbortSignal.timeout?.(15000),headers:{'Content-Type':'application/json'},body:JSON.stringify({op,auth})}).then(r=>r.ok||(op!=='forgetAll'&&r.status===403)||r.status===410,()=>false)
+}
+async function logout(all=false){
+ const m=current;
+ clear();note('Завершаю вход…');show('entry',false);
+ const gen=generation;
+ const remote=(m?.saved||all)?detached(all?'forgetAll':'logout',m.auth):Promise.resolve(true);
+ const results=await Promise.allSettled([localRecord('remove'),dropSubscription()]);
+ if(alive(gen)){
+  if(results[0].status==='rejected'&&m?.saved){show('entry',true);note('Не удалось убрать запись браузера. Очисти данные сайта на этом устройстве.')}
+  else if(all){
+   note('Завершаю входы на других устройствах…');
+   const ok=await remote;
+   if(alive(gen)){show('entry',true);note(ok?'Сохранённые входы завершены. Для нового входа понадобится личный код.':'Не удалось подтвердить выход на других устройствах. Войди с личным кодом и попробуй снова.')}
+  }else{
+   const ok=await remote;
+   if(!alive(gen))return;
+   if(ok)dialog.close();
+   else{show('entry',true);note('На устройстве выполнен выход. Сервер не ответил. Чтобы отозвать все входы, войди с личным кодом и открой «Мои устройства».')}
+  }
+ }
+}
+async function remember(m,gen){
+ if(!alive(gen)||m.saved)return;
+ const token=fresh();
+ try{
+  const result=await request({op:'remember',auth:m.auth,next:token},gen);
+  if(!alive(gen))throw Error();
+  await storeDevice(token,m.keyPart,result.expires);
+  if(!alive(gen)){await localRecord('remove');throw Error()}
+  m.saved=true;m.auth=token;
+ }catch(e){
+  detached('logout',token);
+  if(alive(gen))note(e.status===429?'Уже сохранено четыре входа. Можно завершить их в настройках чата.':'Не удалось запомнить устройство. Сохрани личный код и проверь, разрешено ли хранение данных.')
+ }
+}
+async function openBox(){
+ if(expired()){by('openMail').hidden=true;return}
+ if(dialog.open)return;
+ clear();dialog.showModal();dialog.scrollTop=0;
+ if(location.origin!==origin||!globalThis.crypto?.subtle){show('entry',false);note('Чат доступен в игре на GitHub Pages по HTTPS.');return}
+ const gen=generation;show('entry',false);note('Открываю…');
+ let stored;
+ try{stored=await resumeDevice()}catch{}
+ if(!alive(gen))return;
+ note('');
+ if(!stored){show('entry',true);return}
+ try{await login(null,gen,stored)}
+ catch(e){
+  if(!alive(gen))return;
+  if(e.status===403||e.status===410){
+   await Promise.allSettled([localRecord('remove'),dropSubscription()]);
+   if(alive(gen)){show('entry',true);note('Сохранённый вход завершён. Используй личный код.')}
+  }else{
+   current={auth:stored.token,saved:true};
+   show('offlineMail',true);note('Сохранённый вход на месте. Проверь соединение.')
+  }
+ }
+}
+let registration;
+function pushUI(hint,enabled=false,can=false){
+ by('pushNote').textContent=hint;show('enablePush',can&&!enabled);show('disablePush',enabled)
+}
+async function settings(gen){
+ if(!alive(gen)||!current)return;
+ const m=current;
+ show('saveDevice',!m.saved);
+ by('deviceNote').textContent=m.saved?'Вход сохранён. × просто закроет чат.':'При закрытии чата понадобится код.';
+ if(needsIcon)return pushUI('На iPhone для уведомлений открой Safari → «Поделиться» → «На экран Домой». Войди с иконки и запомни вход.');
+ if(!support)return pushUI('Этот браузер не поддерживает фоновые уведомления.');
+ if(!m.saved)return pushUI('Для уведомлений запомни вход на своём устройстве.');
+ pushUI('Проверяю подписку…');
+ try{
+  await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+  registration=await navigator.serviceWorker.ready;
+  if(!alive(gen)||m!==current)return;
+  const sub=await registration.pushManager.getSubscription();
+  if(!alive(gen))return;
+  if(!sub){
+   if(Notification.permission==='denied')return pushUI('Уведомления запрещены в настройках устройства.');
+   return pushUI('На экране — только «Новое сообщение».',false,true)
+  }
+  const info=await request({op:'pushInfo',auth:m.auth,endpoint:sub.endpoint},gen);
+  if(!alive(gen))return;
+  if(info.match&&info.enabled){
+   if(info.delivery!==null&&!(info.delivery>=200&&info.delivery<300))return pushUI('Последнее уведомление не принято службой доставки. Отключи и включи подписку снова.',true);
+   return pushUI('Уведомления включены. Текст скрыт.',true)
+  }
+  if(!info.match)await sub.unsubscribe();
+  if(alive(gen))pushUI('Подписка не активна. Включи её на этом устройстве.',false,true)
+ }catch{if(alive(gen))pushUI('Служба уведомлений не отвечает. Попробуй открыть чат снова.',!!registration)}
+}
+by('enablePush').onclick=async()=>{
+ const m=current,gen=generation,button=by('enablePush');
+ if(!m?.saved||!registration||button.disabled||expired())return;
+ button.disabled=true;
+ let sub;
+ try{
+  const permission=Notification.permission==='granted'?'granted':await Notification.requestPermission();
+  if(!alive(gen))return;
+  if(permission!=='granted')return pushUI('Без разрешения уведомлений не будет.',false,permission!=='denied');
+  pushUI('Оформляю подписку…');
+  sub=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:decode(applicationKey)});
+  if(!alive(gen))throw Error();
+  await request({op:'push',auth:m.auth,subscription:sub.toJSON()},gen);
+  if(!alive(gen))throw Error();
+  pushUI('Уведомления включены. Текст скрыт.',true)
+ }catch{
+  if(sub){await sub.unsubscribe().catch(()=>{});detached('unpush',m.auth)}
+  if(alive(gen))pushUI('Не удалось включить уведомления. Проверь разрешение и подключение.',false,true)
+ }finally{if(alive(gen))button.disabled=false}
+};
+by('disablePush').onclick=async()=>{
+ const m=current,gen=generation;
+ if(!m?.saved||by('disablePush').disabled)return;
+ by('disablePush').disabled=true;
+ const results=await Promise.allSettled([dropSubscription(),detached('unpush',m.auth)]);
+ if(!alive(gen))return;
+ by('disablePush').disabled=false;
+ if(results[0].status!=='fulfilled'&&!results[1].value)return pushUI('Не удалось отключить. Запрети уведомления в настройках устройства.',true);
+ pushUI('Фоновые уведомления выключены.',false,true)
+};
+by('openMail').onclick=openBox;
+by('mailClose').onclick=leave;by('cancelMail').onclick=leave;
+by('signout').onclick=()=>logout();by('forgetHere').onclick=()=>logout();by('forgetAll').onclick=()=>logout(true);
+by('retryMail').onclick=()=>{leave();openBox()};
+action('saveDevice',async gen=>{await remember(current,gen);if(alive(gen))settings(gen)});
+function fromAlert(){
+ if(by('feedbackDialog').open)by('feedbackDialog').addEventListener('close',openBox,{once:true});
+ else openBox()
+}
+navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.type==='open-winter-chat')fromAlert()});
+if(location.hash==='#chat'){history.replaceState(null,'',location.pathname+location.search);fromAlert()}
+
+
 })();
 </script></body></html>
