@@ -58,6 +58,44 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){.story.enter{animation:appear .32s ease-out}.picture.enter{animation:scene .38s ease-out}@keyframes appear{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}@keyframes scene{from{opacity:.65}to{opacity:1}}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Feedback: matches the original visual story; no tracking or remote code. */
+.feedback-trigger{margin-top:5px;width:100%;background:#ffdfad15;border-color:#ffd39e75}
+.feedback-trigger:after{content:'✎';font:20px/1 Georgia;color:var(--accent)}
+#feedbackDialog{color:var(--ink);background:linear-gradient(145deg,#302137,#1b182c);border:1px solid #ffd39e58;border-radius:16px;padding:24px;width:min(92vw,480px);max-height:calc(100vh - 26px);max-height:calc(100dvh - 26px);overflow:auto;box-shadow:0 24px 90px #070615b8;color-scheme:dark;margin:auto}
+#feedbackDialog::backdrop{background:#080713d9;backdrop-filter:blur(4px)}
+#feedbackDialog .feedback-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#feedbackDialog h2{color:var(--accent);font:normal clamp(24px,6.6vw,32px)/1.16 Georgia,serif;margin:3px 0 9px}
+#feedbackDialog button{font:inherit;min-height:44px}
+#feedbackDialog .feedback-close{flex:0 0 44px;width:44px;border:1px solid var(--edge);background:#ffffff09;color:var(--ink);border-radius:8px;font-size:23px}
+#feedbackDialog .feedback-note,#feedbackDialog .feedback-destination{color:#e8c9bc;font-size:14px;line-height:1.55;margin:6px 0 16px}
+#feedbackDialog .feedback-destination{padding:10px 12px;border:1px solid #ffd39e3b;border-radius:9px;background:#ffdeaa0c}
+#feedbackDialog .feedback-field{display:block;font-size:15px;margin-top:12px;font-weight:600;line-height:1.4}
+#feedbackDialog .feedback-field span{font-size:13px;font-weight:400;color:#e8c9bc}
+#feedbackDialog textarea{display:block;width:100%;resize:vertical;min-height:88px;margin:6px 0 12px;background:#10102188;border:1px solid #ffd39e55;border-radius:8px;padding:10px 12px;color:#ffefe0;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+#feedbackDialog textarea:focus{outline:2px solid #ffd39e;outline-offset:1px}
+#feedbackDialog textarea[aria-invalid="true"]{border:2px solid #ffb1b1}
+#feedbackDialog .feedback-include{display:flex;align-items:center;gap:10px;min-height:44px;border:1px solid #ffd39e33;background:#ffffff08;border-radius:8px;padding:9px 10px;font-size:14px}
+#feedbackDialog .feedback-include input{width:21px;height:21px;flex-shrink:0;accent-color:#ffcfa2;margin:0}
+#feedbackDialog .feedback-status{min-height:1.4em;font-size:14px;line-height:1.4;margin:11px 0;color:#ffe1b9}
+#feedbackDialog .feedback-status.error{color:#ffbdbd}
+#feedbackDialog .feedback-actions{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}
+#feedbackDialog .feedback-actions .choice{justify-content:center;min-height:48px}
+#feedbackDialog .feedback-actions .choice:after{display:none}
+#feedbackDialog .feedback-actions button:disabled{opacity:.55;cursor:wait}
+#feedbackDialog .feedback-dismiss{background:none;color:#e8c9bc;border:none;min-height:44px}
+@media(max-width:420px){#feedbackDialog{padding:16px 15px;width:calc(100vw - 20px)}#feedbackDialog .feedback-note,#feedbackDialog .feedback-destination{font-size:13px}}
+
+#feedbackDialog .feedback-note{margin-bottom:10px}
+#feedbackDialog .feedback-destination{margin:6px 0 12px}
+#feedbackDialog .feedback-include{display:none}
+.message-trigger{border-color:#ffd39e75;background:#ffdfad15}
+.letter{font-style:normal;text-align:left;padding:20px 17px;font-size:clamp(17px,4.4vw,23px);line-height:1.55;margin-bottom:12px;overflow-wrap:anywhere}
+.feedback-antispam{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+#palm-scene,#palm-extra{-webkit-user-select:none;user-select:none}
+#palm-scene svg,#palm-extra svg{touch-action:none!important}
+#palm-extra .choice{color:#403437;background:#fff3d4;border-color:#96765570}
+#palm-extra .choice:after{color:#806052}
 </style></head>
 <body data-tone="night"><main>
 <div class="frame"><div class="picture" id="picture"><canvas id="screen" width="960" height="576" role="img" aria-label="Зимний город с верхнего этажа"></canvas><button type="button" class="look" id="lookPlate" aria-label="Рассмотреть тарелку на подоконнике" hidden></button><button type="button" class="look" id="lookMap" aria-label="Развернуть карту на подоконнике" hidden></button><button type="button" class="look" id="lookBracelet" aria-label="Рассмотреть браслет на подоконнике" hidden></button>
@@ -65,9 +103,26 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <section class="story" id="story" aria-live="polite"><p class="kicker" id="kicker"></p><h1 id="title" tabindex="-1"></h1><p class="narration" id="narration"></p><div class="letter" id="letter" tabindex="-1" hidden></div><div id="controls"></div></section>
 <div class="bottom"><button type="button" class="bare" id="restart" hidden>Вернуться к началу</button></div>
 <noscript><p>Чтобы открыть историю, откройте страницу в браузере с включённым JavaScript.</p></noscript>
-</main><script>
+</main>
+<dialog id="feedbackDialog" aria-labelledby="feedbackTitle" aria-describedby="feedbackDestination">
+ <div class="feedback-head"><h2 id="feedbackTitle">Обязательные предложения и отзыв</h2><button type="button" class="feedback-close" id="feedbackClose" aria-label="Закрыть форму">×</button></div>
+ <p class="feedback-note">Поделись впечатлениями, если хочешь. Имя, почта и другие личные данные не нужны. Не указывай чувствительную информацию.</p>
+ <p class="feedback-destination" id="feedbackDestination"></p>
+ <form id="feedbackForm" novalidate>
+  <label class="feedback-field" for="feedbackReview">Отзыв <span>· обязательно для отправки</span></label>
+  <textarea id="feedbackReview" name="review" required maxlength="2000" rows="4" placeholder="Что тебе понравилось или не понравилось?" aria-describedby="feedbackReviewHelp"></textarea>
+  <div id="feedbackReviewHelp" class="feedback-note">До 2 000 символов.</div>
+  <label class="feedback-field" for="feedbackSuggestions">Предложения <span>· обязательно для отправки</span></label>
+  <textarea id="feedbackSuggestions" name="suggestions" required maxlength="2000" rows="3" placeholder="Что можно улучшить?"></textarea>
+  
+  <div class="feedback-antispam" aria-hidden="true"><label for="feedbackWebsite">Оставьте пустым</label><input id="feedbackWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div><p id="feedbackStatus" class="feedback-status" role="status" aria-live="polite"></p>
+  <div class="feedback-actions"><button type="submit" class="choice sole" id="feedbackSubmit">Проверить отзыв</button><button type="button" class="feedback-dismiss" id="feedbackDismiss">Закрыть без отправки</button></div>
+ </form>
+
+</dialog>
+<script>
 'use strict';
-const LETTER='я в эти игры больше не играю\nпока пока';
+const LETTER='Я обещал, я держал слово. А тебе в наступающем году желаю лишь не давать обещаний, что не собираешься выполнять. Это будет честно, по крайней мере, по отношению к себе. А я в эти игры больше не играю. Пока пока';
 const $=id=>document.getElementById(id);
 const ctx=$('screen').getContext('2d');ctx.imageSmoothingEnabled=false;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -254,12 +309,12 @@ function windowUnit(x,y,w,h,t){
 function duo(t,dance=false,crowned=false){
  let a=reduce?0:(performance.now()-entered)*.00084,dx=dance?Math.cos(a)*32:0,z=dance?Math.sin(a):0,hand=dance||['buckle','walk','renewEnd'].includes(scene);
  let r=hand?32:42,c=160+(dance?Math.sin(a*.5)*34:0);
- let pair=[-1,1].map(k=>({k,x:c+k*(dance?dx:r),y:174+k*z*9-(dance?Math.cos(a*3)*2:0)})).sort((a,b)=>a.y-b.y);
+ let pair=[-1,1].map(k=>({k,x:c+k*(dance?dx:r),y:174+k*z*9-(dance?Math.cos(a*3)*2:(!reduce?Math.round(Math.sin(a*2+k)*.8):0))})).sort((a,b)=>a.y-b.y);
  for(let {k,x,y} of pair){
  let s=1.27+k*z*.09,dir=(dance?Math.sign(dx):1)*-k;
  shadow(x,y,25);ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.scale(dir*s,s);
  if(dance)ctx.rotate(.052*Math.sin(a*3));
- person(k<0?'girl':'boy',-20,-79,1,{crowned,step:dance?Math.round(Math.sin(a*3)*3):0,blink:Math.floor(t+24*k)%62===0,reach:hand&&(!dance||Math.abs(dx)>21)});
+ person(k<0?'girl':'boy',-20,-79,1,{crowned,step:dance?Math.round(Math.sin(a*3)*3):(!reduce&&['walk','renewEnd'].includes(scene)?Math.round(Math.sin(a*8+k*Math.PI)*3):0),blink:Math.floor(t+24*k)%62===0,reach:hand&&(!dance||Math.abs(dx)>21)});
  if(dance&&Math.abs(z)>.72&&k*z>0){
  const back=k<0?'#141125':'#462234';
  disk(-1,-63,16,14,back);p(-15,-65,30,12,back);
@@ -272,6 +327,36 @@ function duo(t,dance=false,crowned=false){
  if(scene==='buckle'){bracelet(160,124,.19);pixelStar(166,124,'#ffedbc',2)}
  if(crowned)for(let i=0;i<6;i++)heart(38+i*46,90-(t*.55+i*21)%80,1+i%2,i%2?'#ff8daa':'#ffcebb');
 }
+/* additive scene movement: the original background and portraits are untouched */
+function livingFrames(now){
+ if(reduce||!bg.naturalWidth||!atlas.naturalWidth)return;
+ const t=now/1000,art=S[scene].art;
+ if(['arrival','pause','decision','off','flake','talk','meeting','goodbye','buckle','encore'].includes(art)){
+   // warm, slowly breathing highlights on existing window and distant lamps
+   for(const [x,y,ph] of [[61,35,0],[91,32,1.9],[264,26,3.8],[305,62,5.1]]){
+    const q=.5+.5*Math.sin(t*1.7+ph);
+    glow(x,y,7+q*4,'#ffe9b2',.08+.16*q)
+   }
+   if(art==='talk'&&scene==='window'&&state.glass){ctx.save();ctx.globalAlpha=.76;for(const x of [133,164]){line(x,37,x+4,42,'#fcdfa7',1);line(x+4,42,x+8,37,'#fcdfa7',1);line(x+8,37,x+12,42,'#fcdfa7',1);line(x+12,42,x+16,37,'#fcdfa7',1);line(x+16,37,x+14,47,'#fcdfa7',1);line(x+14,47,x+2,47,'#fcdfa7',1);line(x+2,47,x,37,'#fcdfa7',1)}ctx.restore()}
+ }
+ if(['sill','bracelet','plate','map'].includes(art)){
+   const q=.5+.5*Math.sin(t*1.35);
+   if(art==='sill'){line(181,119,197,119+Math.round(q*3),'#eed5a6',1);line(191,120,199,124+Math.round(q*4),'#aa8165',1)}
+   if(art==='bracelet'){glow(208,122,10,'#fff2c2',.12+.20*q);pixelStar(208,122,'#fff1c4',Math.round(1+q*2))}
+   if(art==='plate'){ctx.save();ctx.globalAlpha=.16+.18*q;pixelStar(188,108,'#fff9df',3);ctx.restore()}
+   if(art==='map'){const dy=Math.round(q*3);line(282,18,297,18+dy,'#fff0c8',1);line(296,18+dy,296,29,'#c7a576',1)}
+ }
+ if(['forest','forestEnd','walk','ownEnd','renewEnd'].includes(art)){
+   ctx.save();ctx.globalAlpha=.3+.1*Math.sin(t*.7);
+   for(let i=0;i<16;i++){const y=(36+i*11+t*12)%184,x=(i*47+t*(13+i%4*3)+8*Math.sin(t*1.4+i))%320;p(x,y,2+i%2,1,'#e1f4fd')}
+   ctx.restore();
+ }
+ if(['quiet','stay','consent','after','nightEnd'].includes(art)){
+  const q=.5+.5*Math.sin(t*1.05);glow(42,43,22,'#ffb585',.09+.13*q);if(art==='quiet'&&state.cupGift){glow(187,151,9,'#ffdeac',.1+.08*q)}
+ }
+ if(art==='dance'||art==='danceEnd'){for(let i=0;i<7;i++){const r=(t*.35+i*.21)%1;ctx.save();ctx.globalAlpha=.31*Math.sin(r*Math.PI);pixelStar(35+i*41+Math.sin(t*1.2+i)*6,36+r*99,'#ffedbd',2);ctx.restore()}}
+}
+
 function drawArt(now){
  const elapsed=Math.max(0,now-entered),t=reduce?13:now/80,art=S[scene].art;
  if(!bg.naturalWidth||!atlas.naturalWidth)return;
@@ -283,7 +368,7 @@ function drawArt(now){
  case 'quiet':case 'consent':case 'after':case 'stay':sharedRoom(t,art);break;
  case 'nightEnd':roomBase(t);p(0,145,320,47,'#462737');cup(105,150,2);cup(178,150,2,'#99afb8');break;
  case 'intimacy':intimacyArt(t,elapsed);if(reduce)p(0,0,W,H,'#160d22ee');break;
- case 'forest':case 'forestEnd':backdrop(2,t);shadow(161,173);person('girl',141,95);snowfall(t);break;
+ case 'forest':case 'forestEnd':backdrop(2,t);shadow(161,173);person('girl',141,95+(reduce?0:Math.round(Math.sin(t*.14))),1,{blink:Math.floor(t)%64===0});snowfall(t);break;
  case 'walk':case 'renewEnd':case 'ownEnd':
  backdrop(3,t);if(art==='walk')p(0,0,W,H,'#110e5cb3');
  if(art==='ownEnd'){shadow(150,176);person('girl',124,74,1.3,{step:Math.round(Math.sin(t*.18)*2)});smallItem(178,139,.29)}
@@ -297,6 +382,7 @@ function drawArt(now){
  case 'flake':landing(t);firework(105,58,t,'#ffd397');firework(207,53,t,'#ffa8ce',12);break;
  default:landing(t);duo(t);if(art!=='buckle')smallItem(159,103,.28)
  }
+ livingFrames(now);
 }
 let revision=0,lastPaint=-Infinity;
 function updateFlake(now){if(!S[scene].flake)return;let x=52,y=36;if(!reduce){const elapsed=flakeFrozen?flakeAt:Math.max(0,now-flakeStart-flakePause),enter=Math.min(1,elapsed/1500),phase=Math.max(0,elapsed-1500)/1800;x=26+enter*(25+Math.sin(phase)*22);y=28+enter*(13+Math.sin(phase*.82+.6)*14)}$('flake').style.left=x+'%';$('flake').style.top=y+'%'}
@@ -308,8 +394,149 @@ function gotoScene(next,patch={}){
  state={...state,...patch};scene=next;entered=performance.now();revealed=false;flakeStart=entered;flakeAt=flakePause=0;flakeFrozen=false;render(true);
 }
 function pickFlake(){let s=S[scene];if(!s.flake)return;gotoScene(s.flake,scene==='forest'?{looped:true,late:true}:{mapClue:true})}
-function restartStory(){state=initial();gotoScene('arrival')}
-function showLetter(){if(!S[scene].letter||revealed)return;revealed=true;render(false);$('letter').focus()}
+function restartStory(){resetFeedback();state=initial();gotoScene('arrival')}
+function showLetter(){if(!S[scene].end)return;revealed=!revealed;render(false);(revealed?$('letter'):$('controls').querySelector('.message-trigger')).focus()}
+
+// Native form, optional HTTPS feedback collector.
+// No external requests until the player explicitly submits and the owner has
+// configured a collector. The draft stays intentionally disconnected.
+// A response is marked saved only after an affirmative server acknowledgment.
+const FEEDBACK_ENDPOINT='https://story-feedback-receiver.sedatecrust512.chatgpt.site/api/feedback';
+const FEEDBACK_PREVIEW_ORIGIN='';
+const FEEDBACK_GAME_ORIGIN='https://dvernoiproeb.github.io';
+let feedbackFor=null,feedbackOpener=null,feedbackBusy=false,feedbackVersion=0,feedbackAttempt=null;
+function feedbackEndpoint(){
+ if(location.origin!==FEEDBACK_PREVIEW_ORIGIN&&location.origin!==FEEDBACK_GAME_ORIGIN)return null;
+ try{const u=new URL(FEEDBACK_ENDPOINT);return u.protocol==='https:'&&u.pathname==='/api/feedback'&&!u.username&&!u.password?u.href:null}catch{return null}
+}
+function feedbackStatus(message,error=false){
+ const el=$('feedbackStatus');el.textContent=message;el.classList.toggle('error',error);
+}
+function showFeedback(){
+ if(!S[scene].end)return;
+ const dialog=$('feedbackDialog'),form=$('feedbackForm'),connected=!!feedbackEndpoint();
+ if(feedbackFor!==scene){form.reset();feedbackFor=scene;feedbackAttempt=null;feedbackVersion++}
+ $('feedbackDestination').textContent=connected?(location.origin===FEEDBACK_PREVIEW_ORIGIN?'Закрытый тест. После отправки текст попадёт в приватную базу автора с отметкой ТЕСТ, отдельно от настоящих отзывов. Не вводи реальные личные данные.':'После отправки отзыв и предложения будут сохранены в приватной базе автора истории. Ответы видит автор, публичного списка нет. Игра не отправляет имя, контакты, название концовки или данные прохождения.'):'Тестовый режим. Хранилище пока не подключено. Введённые данные никому не отправляются и не сохраняются; можно только проверить форму.';
+ $('feedbackSubmit').textContent=connected?(location.origin===FEEDBACK_PREVIEW_ORIGIN?'Отправить тестовый отзыв и предложения':'Отправить отзыв и предложения'):'Проверить отзыв (тестовый режим)';
+ $('feedbackReview').removeAttribute('aria-invalid');$('feedbackSuggestions').removeAttribute('aria-invalid');
+ if(!feedbackBusy)feedbackStatus('');
+ feedbackOpener=document.activeElement;
+ if(!dialog.open){dialog.showModal();$('feedbackReview').focus({preventScroll:true})}
+}
+function closeFeedback(){
+ const dialog=$('feedbackDialog');
+ if(dialog.open)dialog.close();
+}
+function resetFeedback(){
+ $('feedbackForm').reset();feedbackFor=null;feedbackAttempt=null;feedbackVersion++;feedbackStatus('');
+}
+async function submitFeedback(event){
+ event.preventDefault();if(feedbackBusy)return;
+ const review=$('feedbackReview').value.trim(),suggestions=$('feedbackSuggestions').value.trim();
+ $('feedbackReview').removeAttribute('aria-invalid');$('feedbackSuggestions').removeAttribute('aria-invalid');
+ if($('feedbackWebsite').value){feedbackStatus('Не удалось проверить форму. Попробуй снова.',true);return}
+ if(!review){$('feedbackReview').setAttribute('aria-invalid','true');feedbackStatus('Напиши хотя бы несколько слов в поле «Отзыв».',true);$('feedbackReview').focus();return}
+ if(!suggestions){$('feedbackSuggestions').setAttribute('aria-invalid','true');feedbackStatus('Напиши хотя бы несколько слов в поле «Предложения».',true);$('feedbackSuggestions').focus();return}
+ if(review.length>2000||suggestions.length>2000){feedbackStatus('В каждом поле должно быть не больше 2 000 символов.',true);return}
+ const endpoint=feedbackEndpoint();
+ if(!endpoint){feedbackStatus('Проверка пройдена. Тестовый отзыв не отправлен и не сохранён.');return}
+ if(!feedbackFor||!S[feedbackFor]?.end){feedbackStatus('Открой форму в конце истории.',true);return}
+ const signature=JSON.stringify([review,suggestions]);
+ if(feedbackAttempt?.signature!==signature){
+  if(!globalThis.crypto?.randomUUID){feedbackStatus('Отправка недоступна в этом браузере. Открой игру по HTTPS.',true);return}
+  feedbackAttempt={signature,submissionId:crypto.randomUUID()};
+ }
+ const payload={submissionId:feedbackAttempt.submissionId,review,suggestions,website:$('feedbackWebsite').value};
+ const version=feedbackVersion;
+ feedbackBusy=true;$('feedbackSubmit').disabled=true;feedbackStatus('Отправляем отзыв…');
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+ try{
+  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const result=await response.json();
+  if(result?.saved!==true||result.submissionId!==payload.submissionId)throw Error('Storage not confirmed');
+  if(version===feedbackVersion){
+   if(JSON.stringify([$('feedbackReview').value.trim(),$('feedbackSuggestions').value.trim()])===signature){$('feedbackForm').reset();feedbackAttempt=null;}
+   feedbackStatus(location.origin===FEEDBACK_PREVIEW_ORIGIN?'Тестовый отзыв и предложения сохранены.':'Спасибо. Отзыв и предложения сохранены.');
+  }
+ }catch{
+  if(version===feedbackVersion)feedbackStatus('Не удалось подтвердить сохранение. Введённое осталось в форме. Можно повторить отправку.',true)
+ }finally{
+  clearTimeout(timeout);feedbackBusy=false;$('feedbackSubmit').disabled=false
+ }
+}
+$('feedbackForm').addEventListener('submit',submitFeedback);
+for(const id of ['feedbackReview','feedbackSuggestions'])$(id).addEventListener('input',()=>{if($(id).value.trim()){$(id).removeAttribute('aria-invalid');if(!feedbackBusy)feedbackStatus('')}});
+$('feedbackClose').addEventListener('click',closeFeedback);
+$('feedbackDismiss').addEventListener('click',closeFeedback);
+$('feedbackDialog').addEventListener('close',()=>{if(feedbackOpener?.isConnected)feedbackOpener.focus({preventScroll:true})});
+function extraHands(){
+ document.getElementById('palm-extra')?.remove();
+ if(!['window','quiet'].includes(scene))return;
+ const el=document.createElement('section');el.id='palm-extra';$('controls').before(el);
+ el.style.cssText='padding:14px 18px;margin:12px 0;border-radius:20px;background:linear-gradient(130deg,#f9e3ca,#ecd5d6 63%,#d1dce4);color:#403437;box-shadow:inset 0 0 0 1px #b3977855;text-align:center';
+ const hint=document.createElement('p');hint.style.cssText='font-size:.92em;margin:4px 0 8px';el.append(hint);
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 320 110');svg.setAttribute('aria-hidden','true');svg.style.cssText='width:100%;height:auto;max-height:132px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer';el.append(svg);
+ const btn=document.createElement('button');btn.type='button';btn.className='choice';btn.style.cssText='margin-top:7px;min-height:44px;width:100%';el.append(btn);
+ const status=document.createElement('p');status.style.cssText='font-size:.88em;margin:6px 0 0';status.setAttribute('role','status');el.append(status);
+ if(scene==='window'){
+  hint.textContent='Проведи пальцем по стеклу, чтобы проявить рисунок.';
+  svg.innerHTML='<defs><linearGradient id="glass-sky" x2="0" y2="1"><stop stop-color="#293a57"/><stop offset="1" stop-color="#765c78"/></linearGradient><mask id="glass-mask"><rect width="320" height="110" fill="white"/><g id="glass-wipes"></g></mask></defs><rect x="10" y="5" width="300" height="100" rx="8" fill="url(#glass-sky)"/><g fill="none" stroke="#fdd7a1" stroke-width="2.5"><path d="M92 37l12 11 13-14 14 14 12-11-6 28H98z M180 37l12 11 13-14 14 14 12-11-6 28h-39z"/><path d="M100 78q10 10 18 2m71-2q10 10 18 2"/></g><rect x="11" y="6" width="298" height="98" rx="7" fill="#b9c9d6" fill-opacity=".92" mask="url(#glass-mask)"/>';
+  let drawing=false,count=0,visited=new Set();
+  const finish=()=>{state.glass=true;svg.querySelector('#glass-wipes').innerHTML='<rect width="320" height="110" fill="black"/>';status.textContent='Две короны. И, кажется, два кота.';btn.hidden=true;drawArt(performance.now())};
+  const mark=e=>{let r=svg.getBoundingClientRect(),x=Math.round((e.clientX-r.left)/r.width*320),y=Math.round((e.clientY-r.top)/r.height*110),key=Math.floor(x/36)+':'+Math.floor(y/30);if(visited.has(key))return;visited.add(key);svg.querySelector('#glass-wipes').insertAdjacentHTML('beforeend','<circle cx="'+x+'" cy="'+y+'" r="27" fill="black"/>');if(++count>=6)finish()};
+  svg.onpointerdown=e=>{e.preventDefault();if(state.glass)return;drawing=true;svg.setPointerCapture(e.pointerId);mark(e)};svg.onpointermove=e=>{if(drawing&&!state.glass)mark(e)};svg.onpointerup=svg.onpointercancel=()=>{drawing=false};btn.textContent='Протереть стекло';btn.onclick=finish;if(state.glass)finish()
+ }else{
+  hint.textContent='Подвинь вторую чашку поближе к нему.';
+  svg.innerHTML='<rect x="5" y="32" width="310" height="69" rx="9" fill="#a0745b"/><path d="M15 50h290m-290 24h290" stroke="#c49b78" stroke-width="2"/><ellipse cx="70" cy="72" rx="29" ry="15" fill="#805b4f"/><path d="M48 43h38l-3 32q-16 12-31 0z" fill="#e9bda5" stroke="#81584e" stroke-width="2"/><ellipse cx="67" cy="43" rx="19" ry="6" fill="#7e5140"/><g id="gift-cup"><ellipse cx="150" cy="72" rx="29" ry="15" fill="#805b4f"/><path d="M128 43h38l-3 32q-16 12-31 0z" fill="#c2d7d1" stroke="#618080" stroke-width="2"/><ellipse cx="147" cy="43" rx="19" ry="6" fill="#7e5140"/><path d="M165 52q18-3 15 10-2 10-15 9" fill="none" stroke="#ccdfd5" stroke-width="5"/></g><ellipse cx="253" cy="71" rx="34" ry="16" stroke="#f2d2ac" stroke-width="2" fill="none" stroke-dasharray="3 5"/>';
+  let drag=false;const pos=e=>{let r=svg.getBoundingClientRect();return (e.clientX-r.left)/r.width*320};
+  const finish=()=>{state.cupGift=true;svg.querySelector('#gift-cup').setAttribute('transform','translate(102 0)');status.textContent='— Спасибо. Теперь пальцы отогреются.';btn.hidden=true;drawArt(performance.now())};
+  svg.onpointerdown=e=>{e.preventDefault();if(state.cupGift)return;drag=Math.abs(pos(e)-150)<44;if(drag)svg.setPointerCapture(e.pointerId)};svg.onpointermove=e=>{if(drag)svg.querySelector('#gift-cup').setAttribute('transform','translate('+Math.min(102,Math.max(0,pos(e)-150))+' 0)')};svg.onpointerup=e=>{if(drag&&pos(e)>218)finish();else if(!state.cupGift)svg.querySelector('#gift-cup').removeAttribute('transform');drag=false};svg.onpointercancel=()=>{drag=false;if(!state.cupGift)svg.querySelector('#gift-cup').removeAttribute('transform')};
+  btn.textContent='Подать чашку';btn.onclick=finish;if(state.cupGift)finish()
+ }
+}
+
+function handScenes(){
+ const old=document.getElementById('palm-scene');if(old)old.remove();
+ const memo={memory:state.weave?'В пальцах ещё тот самый узор: три ромба на один поворот.':'',lift:state.screenChoice?'Экран снова горит. На этот раз я сама его включила.':'',meeting:state.route==='window'?'В стекле первой появляется его ладонь. Потом уже он сам.':'',off:state.screenChoice?'В тёмном стекле на секунду остаётся моё лицо.':''};
+ if(scene==='memory'&&state.band==='worn')memo.memory='На повороте рукав отходит, и под светом салюта мелькает медная пряжка.';
+ if(scene==='meeting'&&state.band==='left')memo.meeting='Он опирается на перила рядом с браслетом. Пальцы почти касаются пряжки. Не спрашивает.';
+ if(scene==='buckle'&&state.band==='worn')$('narration').textContent='Я подставляю запястье.\n— Смотри, справилась.\nОн проводит пальцем по кривому шву.\n— И ведь на то самое деление.\nПальцы у него ледяные. Он, оказывается, шёл сюда пешком.';
+ if(memo[scene]&&!revealed)$('narration').append('\n\n'+memo[scene]);
+ if(!['plate','bracelet','map','decision'].includes(scene))return;
+ const el=document.createElement('section');el.id='palm-scene';$('controls').before(el);
+ el.style.cssText='padding:14px 18px;margin:12px 0;border-radius:20px;background:linear-gradient(130deg,#fcf0cf,#efd8bf 63%,#e0d7dc);color:#403437;box-shadow:inset 0 0 0 1px #b3977855;text-align:center';
+ const hint=document.createElement('p');hint.style.cssText='font-size:.92em;margin:4px 0 8px';el.append(hint);
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 320 110');svg.setAttribute('aria-hidden','true');svg.style.cssText='width:100%;height:auto;max-height:132px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer';el.append(svg);
+ const msg=document.createElement('span');msg.setAttribute('role','status');msg.style.cssText='display:block;font-size:.88em';el.append(msg);
+ function point(e){let r=svg.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))}
+ let from;svg.onpointerdown=e=>{e.preventDefault();from=point(e);svg.setPointerCapture(e.pointerId)};svg.onpointercancel=()=>{from=undefined};
+ if(scene==='plate'){
+ hint.textContent='Коснись трёх ромбов на глине в своём ритме.';
+ let n=0;const diamond=(x,i)=>'<g transform="translate('+x+' 54)"><path d="M-23 0 0 -21 23 0 0 21Z M-15 0 0 -13 15 0 0 13Z M-6 0 0 -5 6 0 0 5Z" fill="none" stroke="'+(i<n?'#ffecc5':'#553854')+'" stroke-width="2.4"/></g>';
+ const draw=()=>svg.innerHTML='<ellipse cx="160" cy="58" rx="145" ry="43" fill="#98604a"/><ellipse cx="160" cy="53" rx="144" ry="42" fill="#cd9475" stroke="#925540" stroke-width="3"/><ellipse cx="160" cy="53" rx="128" ry="35" fill="none" stroke="#ffe0ab" stroke-width="3" stroke-dasharray="2 4"/>'+[90,160,230].map(diamond).join('');
+ draw();svg.onpointerup=e=>{if(from===undefined)return;from=undefined;const x=point(e);if(x<.13||x>.87)return;if(n>=3)return;n++;draw();if(n===3){state.weave=true;msg.textContent='Раз, два, три. Теперь я узнаю этот узор и с закрытыми глазами.'}else msg.textContent=n===1?'Раз…':'Два…'};
+ const button=$('controls').querySelector('button');if(button)button.addEventListener('click',()=>{state.weave=true},{capture:true});
+ }else if(scene==='bracelet'){
+ hint.textContent='Подтяни кожаный ремешок к пряжке или оставь его на перилах.';
+ svg.innerHTML='<defs><linearGradient id="wood-y" x2="0" y2="1"><stop stop-color="#b77450"/><stop offset="1" stop-color="#754737"/></linearGradient></defs><path d="M7 67q150-12 306 0v30Q150 87 7 98z" fill="#987056"/><path d="M37 53q58-20 142-5l22 10-19 10q-86-18-145 5z" fill="#774831" stroke="#483129" stroke-width="2"/><path d="M43 57q66-15 132-3" stroke="#e4b47d" stroke-width="2" fill="none" stroke-dasharray="3 4"/><g fill="#40281f"><circle cx="142" cy="56" r="2"/><circle cx="155" cy="57" r="2"/><circle cx="168" cy="58" r="2"/></g><rect x="213" y="35" width="47" height="41" rx="8" fill="none" stroke="#795732" stroke-width="8"/><rect x="213" y="33" width="47" height="41" rx="8" fill="none" stroke="#dead70" stroke-width="5"/><path d="M234 36v24" stroke="#f4d293" stroke-width="4"/>';
+ svg.onpointerup=e=>{if(from===undefined)return;const x=point(e),start=from;from=undefined;if(x>=.62&&(start<x||start>=.62))gotoScene('map',{band:'worn',item:'bracelet'});else if(x<.32)gotoScene('sill',{band:'left',item:null});else msg.textContent='Пряжка справа, свободный край перил слева.'};
+ const buttons=[...$('controls').children];buttons[0].textContent='Застегнуть браслет';buttons[1].textContent='Оставить на перилах';
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>{state.band=i?'left':'worn';if(i)state.item=null},{capture:true}));
+ }else if(scene==='map'){
+ hint.textContent='Разверни сгиб карты в сторону окна или леса.';svg.innerHTML='<path d="m13 19 90-9 84 11 109-11 11 83-116 9-91-12-81 9z" fill="#f3d9a1" stroke="#a57f55" stroke-width="2"/><path d="m103 12-3 78m88-67 3 78" stroke="#bb995f"/><path d="M63 62Q97 31 152 58T264 53" fill="none" stroke="#ae6550" stroke-dasharray="4 4"/><g stroke="#93674d" fill="#ffdb83" stroke-width="3"><path d="M45 32h27v31H45z M58 33v30m-13-15h27"/></g><g fill="#4a715b"><path d="m250 22-13 30h26z m17 11-13 28h26z"/></g><text x="37" y="83" fill="#574439">окно</text><text x="238" y="83" fill="#574439">02:00</text>';
+ svg.onpointerup=e=>{if(from===undefined)return;const x=point(e),left=x<.5;from=undefined;gotoScene(left?'flake':'pause',{route:left?'window':'woods'})};
+ [...$('controls').children].forEach((b,i)=>b.addEventListener('click',()=>{state.route=i?'woods':'window'},{capture:true}));
+ }else{
+ hint.textContent='Проведи ползунок вправо, если хочешь выключить телефон.';svg.innerHTML='<rect x="18" y="10" width="284" height="90" rx="23" fill="#302d3c"/><text x="160" y="39" text-anchor="middle" fill="#f3d3bd" font-size="21">02:00</text><rect x="45" y="52" width="230" height="33" rx="16" fill="#5b515c"/><g id="palm-knob"><circle cx="63" cy="68.5" r="13" fill="#f9d6ad"/><path d="m60 63 5 5-5 5" fill="none" stroke="#62505a" stroke-width="2"/></g>';
+ let sliding=false;svg.onpointerdown=e=>{e.preventDefault();sliding=point(e)<.35;if(sliding)svg.setPointerCapture(e.pointerId)};
+ svg.onpointermove=e=>{if(sliding)svg.querySelector('#palm-knob').setAttribute('transform','translate('+Math.max(0,Math.min(194,point(e)*320-63))+' 0)')};
+ svg.onpointerup=e=>{if(!sliding)return;sliding=false;if(point(e)>.77)gotoScene('off',{screenChoice:true});else svg.querySelector('#palm-knob').removeAttribute('transform')};
+ svg.onpointercancel=()=>{sliding=false;svg.querySelector('#palm-knob').removeAttribute('transform')};
+ const b=$('controls').querySelector('button');if(b)b.addEventListener('click',()=>{state.screenChoice=true},{capture:true});
+ }
+}
+
 function render(focus){
  const s=S[scene],myRev=++revision;document.body.dataset.tone=s.tone;
  $('kicker').textContent=resolve(s.time,state);$('kicker').hidden=!$('kicker').textContent;
@@ -319,8 +546,9 @@ function render(focus){
  $('flake').hidden=!s.flake||state.looped;$('lookPlate').hidden=scene!=='sill';$('lookMap').hidden=scene!=='sill';$('lookBracelet').hidden=scene!=='sill';
  $('restart').hidden=!s.end;
  $('controls').replaceChildren();
- const choices=revealed?[]:s.end?(s.letter?[{label:'Открыть письмо',action:showLetter}]:[]):s.choices(state);
- for(const c of choices){let b=document.createElement('button');b.type='button';b.className='choice'+(choices.length===1?' sole':'');b.textContent=c.label;b.addEventListener('click',()=>{if(myRev!==revision)return;if(scene==='intimacy'&&!reduce&&performance.now()-entered<3700)return;if(c.action)c.action();else gotoScene(c.next,c.patch)});if(scene==='intimacy'&&!reduce){b.disabled=true;b.style.opacity=0;setTimeout(()=>{b.disabled=false;b.style.opacity=1},3750)}$('controls').append(b)}
+ const choices=s.end?[{label:'Моё послание без идиотского лимита в 70 символов в тг',action:showLetter,message:true},{label:'Обязательные предложения и отзыв',action:showFeedback,feedback:true}]:s.choices(state);
+ for(const c of choices){let b=document.createElement('button');b.type='button';b.className='choice'+(choices.length===1?' sole':'')+(c.feedback?' feedback-trigger':'')+(c.message?' message-trigger':'');if(c.message)b.setAttribute('aria-expanded',String(revealed));b.textContent=c.label;b.addEventListener('click',()=>{if(myRev!==revision)return;if(scene==='intimacy'&&!reduce&&performance.now()-entered<3700)return;if(c.action)c.action();else gotoScene(c.next,c.patch)});if(scene==='intimacy'&&!reduce){b.disabled=true;b.style.opacity=0;setTimeout(()=>{b.disabled=false;b.style.opacity=1},3750)}$('controls').append(b)}
+ handScenes();extraHands();
  const story=$('story'),picture=$('picture');story.classList.toggle('memory',!!s.memory);story.classList.toggle('ending',!!s.end);
  for(const el of [story,picture]){el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')}
  drawArt(performance.now());updateFlake(performance.now());lastPaint=performance.now();
